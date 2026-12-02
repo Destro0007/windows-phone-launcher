@@ -2,6 +2,7 @@ package com.destro.metrolauncher;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Color;
@@ -9,10 +10,18 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.BaseAdapter;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.GridLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -20,10 +29,12 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
-/** Alphabetical list of every launchable app. Tap to open, long-press for app info. */
+/** All apps, with live search. Windows 8.1 shows a horizontal grid in landscape; the rest show a list. */
 public class AppsActivity extends Activity {
 
     private static class Entry {
@@ -31,48 +42,138 @@ public class AppsActivity extends Activity {
         String pkg;
         Drawable icon;
         Intent launch;
+        int color;
     }
 
-    private final List<Entry> entries = new ArrayList<>();
+    private final List<Entry> all = new ArrayList<>();
+    private final List<Entry> shown = new ArrayList<>();
+    private final Set<Integer> animated = new HashSet<>();
+
+    private ThemeManager.T theme;
+    private int kind;
+    private float d;
+    private int H;
+    private ListView list;
+    private Adapter adapter;
+    private GridLayout grid;
+    private EditText search;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        kind = ThemeManager.get(this);
+        theme = ThemeManager.of(kind);
+        setRequestedOrientation(theme.landscape
+                ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        if (theme.landscape) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        }
+        DisplayMetrics dm = getResources().getDisplayMetrics();
+        d = dm.density;
+        int a = Math.max(dm.widthPixels, dm.heightPixels);
+        int b = Math.min(dm.widthPixels, dm.heightPixels);
+        H = theme.landscape ? b : a;
+
+        loadApps();
+        shown.addAll(all);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        final ThemeManager.T theme = ThemeManager.of(ThemeManager.get(this));
         root.setBackground(ThemeManager.background(theme));
 
+        String[] titles = {"all apps", "Apps", "All apps", "All apps", "Programs", "All Programs"};
         TextView title = new TextView(this);
-        title.setText(getString(R.string.all_apps));
+        title.setText(titles[kind]);
         title.setTextColor(theme.text);
-        title.setTextSize(34);
         title.setTypeface(ThemeManager.typeface(theme));
-        title.setPadding(dp(16), dp(36), dp(16), dp(12));
-        root.addView(title);
+        title.setTextSize(theme.landscape ? 30 : (kind == 0 ? 34 : 24));
 
-        ListView list = new ListView(this);
-        list.setDivider(null);
-        list.setVerticalScrollBarEnabled(false);
-        root.addView(list, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        search = new EditText(this);
+        search.setSingleLine(true);
+        search.setHint(kind == 4 ? "Search programs and files" : kind == 5 ? "Search" : "Search apps");
+        search.setHintTextColor(0xFF888888);
+        search.setTextColor(theme.searchText);
+        search.setTextSize(16);
+        search.setPadding(dp(14), dp(8), dp(14), dp(8));
+        search.setBackground(ThemeManager.searchField(theme, d));
+        search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int c, int af) { }
+            @Override public void onTextChanged(CharSequence s, int st, int b2, int c) { filter(s.toString()); }
+            @Override public void afterTextChanged(Editable s) { }
+        });
+
+        if (theme.landscape) {
+            LinearLayout head = new LinearLayout(this);
+            head.setOrientation(LinearLayout.HORIZONTAL);
+            head.setGravity(Gravity.CENTER_VERTICAL);
+            head.setPadding(dp(44), dp(10), dp(44), dp(6));
+            head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            head.addView(search, new LinearLayout.LayoutParams(dp(300), dp(44)));
+            root.addView(head);
+
+            HorizontalScrollView hs = new HorizontalScrollView(this);
+            hs.setHorizontalScrollBarEnabled(false);
+            grid = new GridLayout(this);
+            grid.setOrientation(GridLayout.VERTICAL);
+            int rows = Math.max(3, (H - dp(100)) / dp(62));
+            grid.setRowCount(rows);
+            grid.setPadding(dp(44), dp(4), dp(44), dp(4));
+            hs.addView(grid);
+            root.addView(hs, new LinearLayout.LayoutParams(-1, 0, 1f));
+            rebuildGrid(rows);
+        } else {
+            LinearLayout head = new LinearLayout(this);
+            head.setOrientation(LinearLayout.VERTICAL);
+            head.setPadding(dp(16), dp(kind == 0 ? 34 : 26), dp(16), dp(8));
+            title.setPadding(0, 0, 0, dp(10));
+            head.addView(title);
+            head.addView(search, new LinearLayout.LayoutParams(-1, dp(46)));
+            root.addView(head);
+
+            list = new ListView(this);
+            list.setDivider(null);
+            list.setVerticalScrollBarEnabled(false);
+            if (theme.panel != 0) {
+                android.graphics.drawable.GradientDrawable p = new android.graphics.drawable.GradientDrawable();
+                p.setColor(theme.panel);
+                p.setCornerRadius(dp(kind == 4 ? 8 : 0));
+                list.setBackground(p);
+            }
+            adapter = new Adapter();
+            list.setAdapter(adapter);
+            list.setOnItemClickListener((p, v, pos, id) -> open(shown.get(pos)));
+            list.setOnItemLongClickListener((p, v, pos, id) -> { info(shown.get(pos)); return true; });
+            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(-1, 0, 1f);
+            if (theme.panel != 0) llp.setMargins(dp(10), dp(4), dp(10), dp(10));
+            root.addView(list, llp);
+        }
         setContentView(root);
 
-        loadApps();
-        final Adapter adapter = new Adapter();
-        list.setAdapter(adapter);
+        if (getIntent().getBooleanExtra("search", false)) {
+            search.requestFocus();
+            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        }
+    }
 
-        list.setOnItemClickListener((p, v, pos, id) -> {
-            Entry e = entries.get(pos);
-            startActivity(e.launch);
-        });
-        list.setOnItemLongClickListener((p, v, pos, id) -> {
-            Intent info = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.fromParts("package", entries.get(pos).pkg, null));
-            startActivity(info);
-            return true;
-        });
+    @Override
+    public void finish() {
+        super.finish();
+        overridePendingTransition(R.anim.enter_fade, R.anim.exit_fade);
+    }
+
+    private int dp(float v) {
+        return Math.round(v * d);
+    }
+
+    private void open(Entry e) {
+        startActivity(e.launch);
+        overridePendingTransition(R.anim.enter_zoom, R.anim.exit_fade);
+    }
+
+    private void info(Entry e) {
+        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", e.pkg, null)));
     }
 
     private void loadApps() {
@@ -84,54 +185,98 @@ public class AppsActivity extends Activity {
             e.pkg = ri.activityInfo.packageName;
             e.icon = ri.loadIcon(pm);
             e.launch = pm.getLaunchIntentForPackage(e.pkg);
+            e.color = theme.accents[Math.abs(e.pkg.hashCode()) % 7];
             if (e.launch != null) {
                 e.launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                entries.add(e);
+                all.add(e);
             }
         }
-        Collections.sort(entries, (a, b) -> a.label.toLowerCase(Locale.ROOT)
-                .compareTo(b.label.toLowerCase(Locale.ROOT)));
+        Collections.sort(all, (x, y) -> x.label.toLowerCase(Locale.ROOT).compareTo(y.label.toLowerCase(Locale.ROOT)));
+    }
+
+    private void filter(String q) {
+        String s = q.trim().toLowerCase(Locale.ROOT);
+        shown.clear();
+        for (Entry e : all) {
+            if (s.isEmpty() || e.label.toLowerCase(Locale.ROOT).contains(s)) shown.add(e);
+        }
+        animated.clear();
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        } else if (grid != null) {
+            rebuildGrid(grid.getRowCount());
+        }
+    }
+
+    private View iconBox(Entry e, int sizeDp) {
+        FrameLayout box = new FrameLayout(this);
+        box.setBackground(ThemeManager.tile(theme, e.color, d));
+        ImageView iv = new ImageView(this);
+        iv.setImageDrawable(e.icon);
+        int pad = dp(sizeDp * 0.16f);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -1);
+        lp.setMargins(pad, pad, pad, pad);
+        box.addView(iv, lp);
+        return box;
+    }
+
+    private void rebuildGrid(int rows) {
+        grid.removeAllViews();
+        int n = 0;
+        for (final Entry e : shown) {
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.HORIZONTAL);
+            cell.setGravity(Gravity.CENTER_VERTICAL);
+            cell.setPadding(dp(4), dp(4), dp(4), dp(4));
+            cell.addView(iconBox(e, 46), new LinearLayout.LayoutParams(dp(46), dp(46)));
+            TextView t = new TextView(this);
+            t.setText(e.label);
+            t.setTextColor(theme.text);
+            t.setTextSize(15);
+            t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            t.setTypeface(ThemeManager.typeface(theme));
+            t.setPadding(dp(10), 0, 0, 0);
+            cell.addView(t, new LinearLayout.LayoutParams(dp(150), ViewGroup.LayoutParams.WRAP_CONTENT));
+            cell.setOnClickListener(v -> open(e));
+            cell.setOnLongClickListener(v -> { info(e); return true; });
+            ThemeManager.press(cell, false);
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = dp(210);
+            lp.height = dp(56);
+            lp.setMargins(dp(2), dp(3), dp(2), dp(3));
+            grid.addView(cell, lp);
+            ThemeManager.enter(cell, n / rows, kind);
+            n++;
+        }
     }
 
     private class Adapter extends BaseAdapter {
-        @Override public int getCount() { return entries.size(); }
-        @Override public Object getItem(int i) { return entries.get(i); }
+        @Override public int getCount() { return shown.size(); }
+        @Override public Object getItem(int i) { return shown.get(i); }
         @Override public long getItemId(int i) { return i; }
 
         @Override
         public View getView(int pos, View convert, ViewGroup parent) {
-            LinearLayout row;
-            ImageView icon;
-            TextView label;
-            if (convert == null) {
-                row = new LinearLayout(AppsActivity.this);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setPadding(dp(16), dp(8), dp(16), dp(8));
-
-                icon = new ImageView(AppsActivity.this);
-                icon.setId(1);
-                row.addView(icon, new LinearLayout.LayoutParams(dp(48), dp(48)));
-
-                label = new TextView(AppsActivity.this);
-                label.setId(2);
-                label.setTextColor(ThemeManager.of(ThemeManager.get(AppsActivity.this)).text);
-                label.setTextSize(22);
-                label.setTypeface(ThemeManager.typeface(ThemeManager.of(ThemeManager.get(AppsActivity.this))));
-                label.setPadding(dp(16), 0, 0, 0);
-                row.addView(label);
-            } else {
-                row = (LinearLayout) convert;
-                icon = row.findViewById(1);
-                label = row.findViewById(2);
-            }
-            Entry e = entries.get(pos);
-            icon.setImageDrawable(e.icon);
+            Entry e = shown.get(pos);
+            LinearLayout row = new LinearLayout(AppsActivity.this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(16), dp(6), dp(16), dp(6));
+            row.addView(iconBox(e, 48), new LinearLayout.LayoutParams(dp(48), dp(48)));
+            TextView label = new TextView(AppsActivity.this);
             label.setText(e.label);
+            label.setTextColor(theme.listText);
+            label.setTextSize(kind == 0 ? 22 : 18);
+            label.setTypeface(ThemeManager.typeface(theme));
+            label.setPadding(dp(16), 0, 0, 0);
+            row.addView(label);
+            if (animated.add(pos) && pos < 16) {
+                row.setAlpha(0f);
+                row.setTranslationY(dp(28));
+                row.animate().alpha(1f).translationY(0f).setStartDelay(pos * 30L).setDuration(300)
+                        .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+            }
             return row;
         }
-    }
-
-    private int dp(int v) {
-        return Math.round(v * getResources().getDisplayMetrics().density);
     }
 }
