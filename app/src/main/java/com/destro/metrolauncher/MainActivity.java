@@ -1,9 +1,9 @@
 package com.destro.metrolauncher;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.provider.Settings;
@@ -17,17 +17,19 @@ import android.widget.TextClock;
 import android.widget.TextView;
 import android.widget.Toast;
 
-/** Metro-style home screen: live clock, date and a grid of live tiles. */
+/** Home screen: live clock, date and a grid of tiles, styled by the chosen Windows-era theme. */
 public class MainActivity extends Activity {
 
     private static final int GAP = 6; // dp between tiles
+    private ThemeManager.T theme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        theme = ThemeManager.of(ThemeManager.get(this));
 
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(Color.BLACK);
+        scroll.setBackground(ThemeManager.background(theme));
         scroll.setVerticalScrollBarEnabled(false);
 
         LinearLayout root = new LinearLayout(this);
@@ -35,57 +37,81 @@ public class MainActivity extends Activity {
         root.setPadding(dp(12), dp(36), dp(12), dp(24));
         scroll.addView(root);
 
-        // Clock
         TextClock clock = new TextClock(this);
         clock.setFormat12Hour("h:mm");
         clock.setFormat24Hour("HH:mm");
-        clock.setTextColor(Color.WHITE);
+        clock.setTextColor(theme.text);
         clock.setTextSize(64);
-        clock.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
+        clock.setTypeface(ThemeManager.typeface(theme));
+        clock.setOnLongClickListener(v -> { showThemeChooser(); return true; });
         root.addView(clock);
 
-        // Date
         TextClock date = new TextClock(this);
         date.setFormat12Hour("EEEE, MMMM d");
         date.setFormat24Hour("EEEE, MMMM d");
-        date.setTextColor(0xFFBBBBBB);
+        date.setTextColor(theme.sub);
         date.setTextSize(18);
+        date.setTypeface(ThemeManager.typeface(theme));
         date.setPadding(dp(4), 0, 0, dp(20));
         root.addView(date);
 
-        // Tile grid: 4 columns => small = 1 col, wide = 2 cols
         GridLayout grid = new GridLayout(this);
         grid.setColumnCount(4);
         root.addView(grid);
 
         int screenW = getResources().getDisplayMetrics().widthPixels;
-        int unit = (screenW - dp(24) - dp(GAP) * 8) / 4; // tile width for 1 column
+        int unit = (screenW - dp(24) - dp(GAP) * 8) / 4;
 
-        addTile(grid, "Phone", 0xFF00A4EF, 2, unit, v -> launch(new Intent(Intent.ACTION_DIAL)));
-        addTile(grid, "Messages", 0xFF7FBA00, 2, unit, v -> launch(
-                Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MESSAGING)));
-        addTile(grid, "Camera", 0xFFF25022, 2, unit, v -> launch(
-                new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)));
-        addTile(grid, "Browser", 0xFFFFB900, 2, unit, v -> launch(
-                Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER)));
-        addTile(grid, "Settings", 0xFF8C4FD8, 2, unit, v -> launch(new Intent(Settings.ACTION_SETTINGS)));
-        addTile(grid, "Apps", 0xFF00B294, 2, unit, v -> startActivity(new Intent(this, AppsActivity.class)));
+        addTile(grid, "☎", "Phone", 0xFF00A4EF, unit,
+                v -> launch(new Intent(Intent.ACTION_DIAL)));
+        addTile(grid, "✉", "Messages", 0xFF7FBA00, unit,
+                v -> launch(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MESSAGING)));
+        addTile(grid, "◉", "Camera", 0xFFF25022, unit,
+                v -> launch(new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)));
+        addTile(grid, "⌖", "Browser", 0xFFFFB900, unit,
+                v -> launch(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER)));
+        addTile(grid, "⚙", "Settings", 0xFF8C4FD8, unit,
+                v -> launch(new Intent(Settings.ACTION_SETTINGS)));
+        addTile(grid, "⊞", "Apps", 0xFF00B294, unit,
+                v -> startActivity(new Intent(this, AppsActivity.class)));
+        addTile(grid, "★", "Style", 0xFFE3008C, unit, v -> showThemeChooser());
 
         setContentView(scroll);
     }
 
-    private void addTile(GridLayout grid, String label, int color, int colSpan, int unit,
+    private void showThemeChooser() {
+        new AlertDialog.Builder(this)
+                .setTitle("Choose your phone style")
+                .setSingleChoiceItems(ThemeManager.NAMES, ThemeManager.get(this), (d, which) -> {
+                    ThemeManager.set(this, which);
+                    d.dismiss();
+                    recreate();
+                })
+                .show();
+    }
+
+    private void addTile(GridLayout grid, String glyph, String label, int color, int unit,
                          View.OnClickListener onClick) {
-        TextView tile = new TextView(this);
-        tile.setText(label);
-        tile.setTextColor(Color.WHITE);
-        tile.setTextSize(16);
+        LinearLayout tile = new LinearLayout(this);
+        tile.setOrientation(LinearLayout.VERTICAL);
         tile.setGravity(Gravity.BOTTOM | Gravity.START);
         tile.setPadding(dp(10), dp(10), dp(10), dp(10));
-        tile.setBackgroundColor(color);
-        tile.setOnClickListener(onClick);
+        tile.setBackground(ThemeManager.tile(theme, color, getResources().getDisplayMetrics().density));
 
-        // Metro-style "tilt" press effect
+        TextView g = new TextView(this);
+        g.setText(glyph);
+        g.setTextSize(30);
+        g.setTextColor(0xFFFFFFFF);
+        tile.addView(g);
+
+        TextView t = new TextView(this);
+        t.setText(label);
+        t.setTextSize(16);
+        t.setTextColor(0xFFFFFFFF);
+        t.setTypeface(ThemeManager.typeface(theme));
+        tile.addView(t);
+
+        tile.setOnClickListener(onClick);
         tile.setOnTouchListener((v, e) -> {
             switch (e.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
@@ -95,14 +121,16 @@ public class MainActivity extends Activity {
                 case MotionEvent.ACTION_CANCEL:
                     v.animate().scaleX(1f).scaleY(1f).setDuration(120).start();
                     break;
+                default:
+                    break;
             }
-            return false; // let click handling continue
+            return false;
         });
 
         GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
                 GridLayout.spec(GridLayout.UNDEFINED, 1),
-                GridLayout.spec(GridLayout.UNDEFINED, colSpan));
-        lp.width = unit * colSpan + dp(GAP) * 2 * (colSpan - 1);
+                GridLayout.spec(GridLayout.UNDEFINED, 2));
+        lp.width = unit * 2 + dp(GAP) * 2;
         lp.height = unit * 2 + dp(GAP) * 2;
         lp.setMargins(dp(GAP), dp(GAP), dp(GAP), dp(GAP));
         grid.addView(tile, lp);

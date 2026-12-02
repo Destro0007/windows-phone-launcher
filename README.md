@@ -7,6 +7,7 @@ A lightweight native Android launcher inspired by the classic Windows Phone / Me
 - Live clock and date
 - Phone, Messages, Camera, Browser, Apps and Settings tiles
 - Built-in app list
+- 5 selectable styles: Metro, Windows 10, Windows 11, Windows 7 (Aero), Windows XP (Luna). Tap the **Style** tile or long-press the clock to switch.
 - Can be selected as the Android Home/Launcher app
 - No third-party runtime dependencies
 - GitHub Actions automatically builds an installable debug APK

@@ -41,13 +41,14 @@ public class AppsActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.BLACK);
+        final ThemeManager.T theme = ThemeManager.of(ThemeManager.get(this));
+        root.setBackground(ThemeManager.background(theme));
 
         TextView title = new TextView(this);
         title.setText(getString(R.string.all_apps));
-        title.setTextColor(Color.WHITE);
+        title.setTextColor(theme.text);
         title.setTextSize(34);
-        title.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
+        title.setTypeface(ThemeManager.typeface(theme));
         title.setPadding(dp(16), dp(36), dp(16), dp(12));
         root.addView(title);
 
@@ -113,9 +114,9 @@ public class AppsActivity extends Activity {
 
                 label = new TextView(AppsActivity.this);
                 label.setId(2);
-                label.setTextColor(Color.WHITE);
+                label.setTextColor(ThemeManager.of(ThemeManager.get(AppsActivity.this)).text);
                 label.setTextSize(22);
-                label.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
+                label.setTypeface(ThemeManager.typeface(ThemeManager.of(ThemeManager.get(AppsActivity.this))));
                 label.setPadding(dp(16), 0, 0, 0);
                 row.addView(label);
             } else {
