@@ -401,7 +401,9 @@ public class MainActivity extends Activity {
             g.setLayoutParams(new FrameLayout.LayoutParams(dp(26), dp(26), Gravity.CENTER));
             gf.addView(g);
             item.addView(gf, new LinearLayout.LayoutParams(dp(30), dp(30)));
-            item.addView(text(names[i], 10, theme.sub));
+            TextView nl = text(names[i], 10, theme.sub);
+            nl.setGravity(Gravity.CENTER);
+            item.addView(nl, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             item.setOnClickListener(x -> run(id));
             ThemeManager.press(item, false);
             bar.addView(item, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
