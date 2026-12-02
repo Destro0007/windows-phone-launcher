@@ -19,7 +19,7 @@ report() { # name
 
 shot() { # name
   adb exec-out screencap -p > /tmp/s.png 2>/dev/null
-  convert /tmp/s.png -resize 600x600\> -quality 50 /tmp/s.jpg 2>/dev/null && echo "SHOT:$1:$(base64 -w0 /tmp/s.jpg)"
+  if command -v convert >/dev/null; then convert /tmp/s.png -resize 600x600\> -quality 50 /tmp/s.jpg && echo "SHOT:$1:$(base64 -w0 /tmp/s.jpg)"; else echo "NOSHOT: convert missing"; fi
 }
 
 dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1; }
