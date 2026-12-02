@@ -40,6 +40,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then echo "Newer commit exists; not publishing this older build."; exit 0; fi
           cp app/build/outputs/apk/debug/app-debug.apk MetroLauncher-debug.apk
           gh release view latest >/dev/null 2>&1 || gh release create latest \
             --title "Metro Launcher - latest debug build" \
