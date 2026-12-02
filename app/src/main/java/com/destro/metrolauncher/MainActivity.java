@@ -566,7 +566,7 @@ public class MainActivity extends Activity {
             start.setPadding(dp(14), 0, dp(22), 0);
             GradientDrawable sbg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                     new int[]{0xFF6CC76C, 0xFF3C9B3C, 0xFF2A7A2A});
-            sbg.setCornersRadii(new float[]{0, 0, dp(18), dp(18), dp(18), dp(18), 0, 0});
+            sbg.setCornerRadii(new float[]{0, 0, dp(18), dp(18), dp(18), dp(18), 0, 0});
             start.setBackground(sbg);
             start.addView(new GlyphView(this, GlyphView.APPS, GlyphView.FILL_SHADOW, Color.WHITE, 0),
                     new LinearLayout.LayoutParams(dp(22), dp(22)));
