@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,10 +41,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk MetroLauncher-debug.apk
-          gh release delete latest --cleanup-tag --yes || true
-          gh release create latest MetroLauncher-debug.apk \
+          gh release view latest >/dev/null 2>&1 || gh release create latest \
             --title "Metro Launcher - latest debug build" \
             --notes "Debug APK built from the latest commit on main. Install it, then set Metro Launcher as your Home app."
+          gh release upload latest MetroLauncher-debug.apk --clobber
 
   smoke-test:
     needs: build
