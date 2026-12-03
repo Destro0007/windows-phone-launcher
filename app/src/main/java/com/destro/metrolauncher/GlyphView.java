@@ -5,16 +5,21 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 
 /** Draws the launcher's own icon glyphs (no fonts, no Microsoft artwork) in outline or filled style. */
 public class GlyphView extends View {
     static final int PHONE = 0, MSG = 1, CAMERA = 2, WEB = 3, SETTINGS = 4, APPS = 5, STYLE = 6, SEARCH = 7, CLOCK = 8;
     static final int OUTLINE = 0, FILL = 1, FILL_SHADOW = 2;
+    /** Microsoft Fluent UI System Icons (MIT licence): regular = outline, filled = solid. */
+    static final int FLUENT_REGULAR = 3, FLUENT_FILLED = 4;
+    private static final String[] FLUENT = {"call", "mail", "camera", "globe", "settings", "apps", "star", "search", "clock"};
 
     private final int type, style, ink, detail;
     private final Paint fp = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint sp = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private Drawable fluent;
 
     GlyphView(Context c, int type, int style, int ink, int detail) {
         super(c);
@@ -26,10 +31,26 @@ public class GlyphView extends View {
         sp.setStyle(Paint.Style.STROKE);
         sp.setStrokeCap(Paint.Cap.ROUND);
         sp.setStrokeJoin(Paint.Join.ROUND);
+        if (style >= FLUENT_REGULAR && type >= 0 && type < FLUENT.length) {
+            String name = "fl_" + FLUENT[type] + (style == FLUENT_REGULAR ? "_regular" : "_filled");
+            int id = c.getResources().getIdentifier(name, "drawable", c.getPackageName());
+            if (id != 0) {
+                fluent = c.getDrawable(id).mutate();
+                fluent.setTint(ink);
+            }
+        }
     }
 
     @Override
     protected void onDraw(Canvas c) {
+        if (fluent != null) {
+            int size = Math.min(getWidth(), getHeight());
+            int l = (getWidth() - size) / 2;
+            int t = (getHeight() - size) / 2;
+            fluent.setBounds(l, t, l + size, t + size);
+            fluent.draw(c);
+            return;
+        }
         float s = Math.min(getWidth(), getHeight()) / 100f;
         c.save();
         c.translate((getWidth() - 100 * s) / 2f, (getHeight() - 100 * s) / 2f);

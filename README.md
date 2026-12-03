@@ -22,3 +22,8 @@ Open the project folder and let Gradle sync. Use Java 17.
 
 ## Important
 This is a Windows Phone-inspired interface, not Microsoft's original Windows Phone software or branding.
+
+## Icons
+- Windows 10 and Windows 11 styles use Microsoft's open-source [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT licence, see `THIRD_PARTY_LICENSES.md`).
+- Windows Phone, 8.1, 7 and XP styles use icons drawn by this project.
+- Microsoft's Windows 7 / XP / 8.1 icon artwork is copyrighted and is not included.

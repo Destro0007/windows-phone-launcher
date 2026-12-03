@@ -53,7 +53,7 @@ final class ThemeManager {
                 t.bgTop = 0xFF0A1B2E; t.bgBottom = 0xFF11395C;
                 t.text = Color.WHITE; t.sub = 0xFFB8C7D9; t.listText = Color.WHITE; t.panel = 0;
                 t.searchBg = 0x33FFFFFF; t.searchText = Color.WHITE;
-                t.glyphStyle = GlyphView.OUTLINE; t.font = "sans-serif";
+                t.glyphStyle = GlyphView.FLUENT_REGULAR; t.font = "sans-serif";
                 t.accents = new int[]{0xFF0078D7, 0xFF0078D7, 0xFF0078D7, 0xFF0078D7, 0xFF0078D7,
                         0xFF0078D7, 0xFF0078D7, 0xFF0078D7, 0xFF0078D7};
                 break;
@@ -61,7 +61,7 @@ final class ThemeManager {
                 t.bgTop = 0xFFF4F7FC; t.bgBottom = 0xFFD6E3F7;
                 t.text = 0xFF1B1B1B; t.sub = 0xFF5A5A5A; t.listText = 0xFF1B1B1B; t.panel = 0;
                 t.searchBg = 0xEEFFFFFF; t.searchText = 0xFF1B1B1B;
-                t.glyphStyle = GlyphView.FILL; t.font = "sans-serif-medium";
+                t.glyphStyle = GlyphView.FLUENT_FILLED; t.font = "sans-serif-medium";
                 t.accents = new int[]{0xFF1E88E5, 0xFF43A047, 0xFFE53935, 0xFF00ACC1, 0xFF5E6AD2,
                         0xFF3949AB, 0xFFD81B60, 0xFF6D4C41, 0xFFF4A300};
                 break;

@@ -397,7 +397,7 @@ public class MainActivity extends Activity {
             item.setGravity(Gravity.CENTER);
             item.setContentDescription(LABEL[id]);
             FrameLayout gf = new FrameLayout(this);
-            GlyphView g = new GlyphView(this, id, GlyphView.OUTLINE, Color.WHITE, 0);
+            GlyphView g = new GlyphView(this, id, GlyphView.FLUENT_REGULAR, Color.WHITE, 0);
             g.setLayoutParams(new FrameLayout.LayoutParams(dp(26), dp(26), Gravity.CENTER));
             gf.addView(g);
             item.addView(gf, new LinearLayout.LayoutParams(dp(30), dp(30)));
@@ -438,7 +438,7 @@ public class MainActivity extends Activity {
         pill.setPadding(dp(16), 0, dp(16), 0);
         pill.setBackground(ThemeManager.searchField(theme, d));
         pill.setContentDescription("Search");
-        GlyphView sg = new GlyphView(this, GlyphView.SEARCH, GlyphView.OUTLINE, 0xFF555555, 0);
+        GlyphView sg = new GlyphView(this, GlyphView.SEARCH, GlyphView.FLUENT_REGULAR, 0xFF555555, 0);
         pill.addView(sg, new LinearLayout.LayoutParams(dp(20), dp(20)));
         TextView hint = text("  Search for apps and settings", 15, 0xFF666666);
         pill.addView(hint);
