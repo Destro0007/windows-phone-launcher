@@ -65,6 +65,7 @@ public class MainActivity extends Activity {
             case 5: root = buildDesktop(true); break;
             default: root = buildMetro(); break;
         }
+        root.setFitsSystemWindows(true);
         setContentView(root);
     }
 

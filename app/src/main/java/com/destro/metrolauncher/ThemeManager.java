@@ -14,8 +14,8 @@ import android.view.animation.OvershootInterpolator;
 final class ThemeManager {
 
     static final String[] NAMES = {
-            "Windows Phone (Metro)", "Windows 8.1 (landscape)", "Windows 10", "Windows 11",
-            "Windows 7 (Aero)", "Windows XP (Luna)"
+            "Metro (tiles)", "Start Screen (landscape)", "Flat Dark", "Fluent Light",
+            "Glass Desktop", "Classic Desktop"
     };
 
     static final class T {

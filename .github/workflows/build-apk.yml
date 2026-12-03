@@ -71,7 +71,85 @@ jobs:
       - name: Run smoke test on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 35
+          target: google_apis
           arch: x86_64
           profile: pixel_5
           script: bash scripts/smoke-test.sh
+
+      - name: Publish store screenshots
+        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -d store-screenshots ]; then
+            (cd store-screenshots && zip -qr ../store-screenshots.zip .)
+            gh release view play-store >/dev/null 2>&1 || gh release create play-store \
+              --title "Play Store files" --notes "Signed bundle, store graphics and screenshots for the Play Console."
+            gh release upload play-store store-screenshots.zip --clobber
+          fi
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for signing key
+        id: key
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then echo "present=true" >> "$GITHUB_OUTPUT"
+          else echo "No signing-key secrets yet - skipping the signed Play Store bundle."; fi
+
+      - uses: actions/setup-java@v4
+        if: steps.key.outputs.present == 'true'
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.key.outputs.present == 'true'
+        with:
+          gradle-version: 8.9
+
+      - name: Build signed bundle and APK
+        if: steps.key.outputs.present == 'true'
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          export KEYSTORE_PATH="$RUNNER_TEMP/upload.jks"
+          gradle bundleRelease assembleRelease -PappVersionCode=${{ github.run_number }} --warning-mode none
+
+      - name: Make store graphics
+        if: steps.key.outputs.present == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          mkdir -p out
+          convert -size 512x512 xc:'#000000' -fill '#00A4EF' -draw 'rectangle 120,120 246,246' \
+            -fill '#7FBA00' -draw 'rectangle 266,120 392,246' -fill '#F25022' -draw 'rectangle 120,266 246,392' \
+            -fill '#FFB900' -draw 'rectangle 266,266 392,392' out/app-icon-512.png
+          convert -size 1024x500 gradient:'#0F0F1A-#1B1550' \
+            -fill '#00A4EF' -draw 'rectangle 90,110 240,260' -fill '#7FBA00' -draw 'rectangle 255,110 405,260' \
+            -fill '#F25022' -draw 'rectangle 90,275 240,425' -fill '#FFB900' -draw 'rectangle 255,275 405,425' \
+            -font DejaVu-Sans-Bold -pointsize 68 -fill white -annotate +450+250 'Metro Launcher' \
+            -font DejaVu-Sans -pointsize 28 -fill '#C9C2EE' -annotate +454+305 'Tile styles for your home screen' \
+            out/feature-graphic-1024x500.png
+          cp app/build/outputs/bundle/release/app-release.aab out/MetroLauncher-release.aab
+          cp app/build/outputs/apk/release/app-release.apk out/MetroLauncher-release-signed.apk
+
+      - name: Publish to the play-store release
+        if: steps.key.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then echo "Newer commit exists; not publishing."; exit 0; fi
+          gh release view play-store >/dev/null 2>&1 || gh release create play-store \
+            --title "Play Store files" --notes "Signed bundle, store graphics and screenshots for the Play Console."
+          gh release upload play-store out/* --clobber

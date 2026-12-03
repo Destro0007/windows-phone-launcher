@@ -149,6 +149,7 @@ public class AppsActivity extends Activity {
             if (theme.panel != 0) llp.setMargins(dp(10), dp(4), dp(10), dp(10));
             root.addView(list, llp);
         }
+        root.setFitsSystemWindows(true);
         setContentView(root);
 
         if (getIntent().getBooleanExtra("search", false)) {

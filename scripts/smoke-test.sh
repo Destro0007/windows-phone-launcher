@@ -19,7 +19,14 @@ report() { # name
 
 shot() { # name
   adb exec-out screencap -p > /tmp/s.png 2>/dev/null
-  if command -v convert >/dev/null; then convert /tmp/s.png -resize 600x600\> -quality 50 /tmp/s.jpg && echo "SHOT:$1:$(base64 -w0 /tmp/s.jpg)"; else echo "NOSHOT: convert missing"; fi
+  if command -v convert >/dev/null; then
+    convert /tmp/s.png -resize 600x600\> -quality 50 /tmp/s.jpg && echo "SHOT:$1:$(base64 -w0 /tmp/s.jpg)"
+    mkdir -p store-screenshots
+    w=$(identify -format %w /tmp/s.png); h=$(identify -format %h /tmp/s.png)
+    if [ "$h" -gt "$w" ] && [ "$h" -gt $((w * 2)) ]; then convert /tmp/s.png -gravity center -crop ${w}x$((w * 2))+0+0 +repage "store-screenshots/$1.png"
+    elif [ "$w" -gt "$h" ] && [ "$w" -gt $((h * 2)) ]; then convert /tmp/s.png -gravity center -crop $((h * 2))x${h}+0+0 +repage "store-screenshots/$1.png"
+    else cp /tmp/s.png "store-screenshots/$1.png"; fi
+  else echo "NOSHOT: convert missing"; fi
 }
 
 dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1; }
