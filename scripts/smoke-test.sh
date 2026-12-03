@@ -29,7 +29,7 @@ shot() { # name
   else echo "NOSHOT: convert missing"; fi
 }
 
-dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1; }
+dump() { for t in 1 2 3; do adb shell uiautomator dump /sdcard/u.xml 2>&1 | grep -q "dumped to" && break; sleep 2; done; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1; }
 
 center() { # label -> "x y" of the element whose text or content-desc equals it
   python3 - "$1" <<'PY'

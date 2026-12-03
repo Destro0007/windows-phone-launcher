@@ -27,6 +27,14 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.ump.ConsentInformation;
+import com.google.android.ump.ConsentRequestParameters;
+import com.google.android.ump.UserMessagingPlatform;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -57,6 +65,8 @@ public class AppsActivity extends Activity {
     private Adapter adapter;
     private GridLayout grid;
     private EditText search;
+    private AdView adView;
+    private boolean adsStarted;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -149,13 +159,61 @@ public class AppsActivity extends Activity {
             if (theme.panel != 0) llp.setMargins(dp(10), dp(4), dp(10), dp(10));
             root.addView(list, llp);
         }
+        // one small banner at the bottom of the Apps screen (never on the home screen)
+        adView = new AdView(this);
+        adView.setAdSize(AdSize.BANNER);
+        adView.setAdUnitId(BuildConfig.BANNER_AD_UNIT_ID);
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        alp.gravity = Gravity.CENTER_HORIZONTAL;
+        root.addView(adView, alp);
+
         root.setFitsSystemWindows(true);
         setContentView(root);
+        setupAds();
 
         if (getIntent().getBooleanExtra("search", false)) {
             search.requestFocus();
             getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         }
+    }
+
+    /** Asks for consent where the law requires it (EEA/UK), then loads the banner. */
+    private void setupAds() {
+        final ConsentInformation ci = UserMessagingPlatform.getConsentInformation(this);
+        ci.requestConsentInfoUpdate(this, new ConsentRequestParameters.Builder().build(),
+                () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(this, formError -> {
+                    if (ci.canRequestAds()) startAds();
+                }),
+                error -> {
+                    if (ci.canRequestAds()) startAds();
+                });
+        if (ci.canRequestAds()) startAds();
+    }
+
+    private void startAds() {
+        if (adsStarted) return;
+        adsStarted = true;
+        MobileAds.initialize(this, status -> { });
+        adView.loadAd(new AdRequest.Builder().build());
+    }
+
+    @Override
+    protected void onPause() {
+        if (adView != null) adView.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (adView != null) adView.resume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (adView != null) adView.destroy();
+        super.onDestroy();
     }
 
     @Override
