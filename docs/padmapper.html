@@ -10,7 +10,7 @@ header{padding:36px 20px;text-align:center;background:#00897b}
 h1{margin:0 0 6px;font-weight:300;font-size:2.1rem}
 main{max-width:760px;margin:0 auto;padding:24px 20px}
 .btn{display:inline-block;margin:10px 8px 0 0;padding:12px 22px;background:#00bfa5;color:#000;text-decoration:none;font-weight:700}
-.warn{background:#2a1f00;border-left:6px solid #ffb300;padding:14px;margin:16px 0}
+.muted{color:#aaa}.warn{background:#2a1f00;border-left:6px solid #ffb300;padding:14px;margin:16px 0}
 a{color:#4fc3f7}small{color:#aaa}code{background:#000;padding:2px 6px}
 </style></head><body>
 <header><h1>PadMapper</h1><p>Play touch games with a gamepad, or keyboard + mouse.</p>
@@ -29,8 +29,16 @@ a{color:#4fc3f7}small{color:#aaa}code{background:#000;padding:2px 6px}
 <li>Allow "Install unknown apps" for your browser when asked.</li>
 <li>Google Play Protect may say the app is unrecognised because it is not on Google Play and asks for controller access. Tap <b>More details</b>, then <b>Install anyway</b>. You can read how it works first in the privacy note below.</li></ol>
 
+<h2>One-time Shizuku setup (about 5 minutes, no PC)</h2>
+<p>PadMapper sends real multi-finger touches, which Android only allows through a free helper app called Shizuku. PadMapper's main screen walks you through the same steps:</p>
+<ol><li>Install Shizuku from its <a href="https://github.com/RikkaApps/Shizuku/releases">GitHub releases page</a> (or the Play Store).</li>
+<li>Phone Settings &rarr; About phone &rarr; tap <b>Build number</b> 7 times. Then Developer options &rarr; turn on <b>Wireless debugging</b> and join your Wi-Fi.</li>
+<li>Open Shizuku &rarr; <b>Start via Wireless debugging</b>, pair with the code, tap Start.</li>
+<li>Back in PadMapper, do steps 1&ndash;4 on its main screen.</li></ol>
+<p class="muted">You need to start Shizuku again after each phone restart. Needs Android 11 or newer.</p>
+
 <h2>First run</h2>
-<ol><li>Open PadMapper and follow the on-screen setup (it uses Shizuku to send touches).</li>
+<ol><li>Open PadMapper and follow the on-screen setup .</li>
 <li>Open a game in landscape, tap the floating bubble, then <b>Edit layout</b>.</li>
 <li>Drag circles onto the game's buttons, tap one and press a key or pad button to assign it, then <b>SAVE</b>.</li>
 <li>Press <b>F1</b> (or <b>~</b>, or the pad's Mode button) to turn Capture on for mouse look and sticks.</li></ol>
