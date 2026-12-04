@@ -1,38 +1,53 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metro Launcher - six retro styles for your Android home screen</title>
-<meta name="description" content="Free Android launcher with six retro desktop and phone styles, instant app search and smooth animations.">
+<title>DestroHub - free Android apps and games</title>
+<meta name="description" content="DestroHub: free Android apps, launchers and games by an independent developer. Download the APK or install with Obtainium.">
+<meta property="og:title" content="DestroHub - free Android apps and games">
+<meta property="og:image" content="logo-512.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:#111;color:#fff;line-height:1.5}
-header{padding:48px 20px;text-align:center;background:#0078d7}
-h1{margin:0 0 8px;font-size:2.2rem;font-weight:300}
-main{max-width:720px;margin:0 auto;padding:24px 20px}
-.btn{display:inline-block;margin-top:16px;padding:14px 28px;background:#fff;color:#0078d7;text-decoration:none;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
-.tile{padding:18px;font-weight:600}
-a{color:#4fc3f7}
-small{color:#aaa}
+header{padding:40px 20px;text-align:center;background:#0078d7}
+header img{width:96px;height:96px;border-radius:20px}
+h1{margin:8px 0;font-size:2.2rem;font-weight:300}
+main{max-width:760px;margin:0 auto;padding:24px 20px}
+.card{background:#1d1d1d;padding:20px;margin:14px 0;border-left:6px solid #0078d7}
+.card.soon{border-color:#555;color:#bbb}
+.btn{display:inline-block;margin:8px 8px 0 0;padding:12px 22px;background:#0078d7;color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:#333}
+a{color:#4fc3f7}small,.muted{color:#aaa}
+code{background:#000;padding:2px 6px}
 </style></head><body>
-<header><h1>Metro Launcher</h1>
-<p>Six retro styles for your Android home screen. Free, offline, no account.</p>
-<a class="btn" href="https://github.com/Destro0007/windows-phone-launcher/releases/download/latest/MetroLauncher-debug.apk">Download APK</a></header>
+<header><img src="logo-512.png" alt="DestroHub logo"><h1>DestroHub</h1>
+<p>Free Android apps and games. No account, no tracking by us.</p></header>
 <main>
-<h2>Styles</h2>
-<div class="grid">
-<div class="tile" style="background:#0078d7">Metro (tiles)</div>
-<div class="tile" style="background:#a200ff">Start Screen (landscape)</div>
-<div class="tile" style="background:#00a300">Flat Dark</div>
-<div class="tile" style="background:#e51400">Fluent Light</div>
-<div class="tile" style="background:#fa6800">Glass Desktop</div>
-<div class="tile" style="background:#1ba1e2">Classic Desktop</div>
-</div>
-<h2>Features</h2>
-<ul><li>Live clock and date tiles</li><li>All Apps screen with instant search</li><li>Animations that change with each style</li><li>Long-press an app for its info page</li><li>One small banner ad on the Apps screen only</li></ul>
-<h2>Install</h2>
-<ol><li>Download the APK above on your Android phone (Android 7.0 or newer).</li>
-<li>Open it and allow "Install unknown apps" for your browser when asked.</li>
-<li>Press Home and choose Metro Launcher, then "Always".</li></ol>
-<p><a href="https://github.com/Destro0007/windows-phone-launcher">Source code</a> · <a href="https://github.com/Destro0007/windows-phone-launcher/blob/main/PRIVACY.md">Privacy policy</a> · <a href="https://github.com/Destro0007/windows-phone-launcher/issues">Report a problem</a></p>
-<small>Independent app, not affiliated with or endorsed by any operating-system vendor.</small>
-</main></body></html>
+<h2>Apps</h2>
+<div class="card"><h3>Metro Launcher</h3>
+<p>A fast tile launcher with six retro desktop and phone styles, instant app search and smooth animations. One small banner ad on the Apps screen only.</p>
+<a class="btn" href="https://github.com/Destro0007/windows-phone-launcher/releases/download/latest/MetroLauncher-debug.apk">Download APK</a>
+<a class="btn alt" href="https://github.com/Destro0007/windows-phone-launcher">Source code</a>
+<p class="muted">Downloads so far: <b id="dl">...</b> · Version: <b id="ver">...</b></p></div>
+<div class="card soon"><h3>More apps and games</h3><p>New free apps and games will be added here.</p></div>
+
+<h2>Install with automatic updates (Obtainium)</h2>
+<ol><li>Install the free Obtainium app (search "Obtainium" on GitHub).</li>
+<li>Tap <b>Add app</b> and paste <code>https://github.com/Destro0007/windows-phone-launcher</code></li>
+<li>Obtainium installs it and tells you about updates.</li></ol>
+
+<h2>Install the APK by hand</h2>
+<ol><li>Download the APK on an Android 7.0+ phone.</li><li>Allow "Install unknown apps" for your browser when asked.</li><li>Press Home and choose Metro Launcher, then "Always".</li></ol>
+
+<h2>Feedback</h2>
+<p><a href="https://github.com/Destro0007/windows-phone-launcher/issues">Report a problem or suggest a feature</a> · <a href="https://github.com/Destro0007/windows-phone-launcher/blob/main/PRIVACY.md">Privacy policy</a></p>
+<small>© 2026 DestroHub. Independent apps, not affiliated with or endorsed by any operating-system vendor or other company named in app descriptions.</small>
+</main>
+<script>
+fetch("https://api.github.com/repos/Destro0007/windows-phone-launcher/releases").then(r=>r.json()).then(rs=>{
+ let n=0;rs.forEach(r=>r.assets.forEach(a=>{if(a.name.endsWith(".apk"))n+=a.download_count}));
+ document.getElementById("dl").textContent=n;
+ var l=rs.find(r=>r.tag_name==="latest");
+ document.getElementById("ver").textContent=l?l.assets.filter(a=>a.name.endsWith(".apk"))[0]?"latest build":"-":"-";
+}).catch(()=>{document.getElementById("dl").textContent="-";document.getElementById("ver").textContent="-"});
+</script>
+</body></html>
