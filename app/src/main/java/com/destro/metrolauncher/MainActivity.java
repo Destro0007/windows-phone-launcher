@@ -98,8 +98,8 @@ public class MainActivity extends Activity {
         try {
             startActivity(intent);
             overridePendingTransition(R.anim.enter_zoom, R.anim.exit_fade);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "No app found for this tile", Toast.LENGTH_SHORT).show();
+        } catch (ActivityNotFoundException | SecurityException e) {
+            Toast.makeText(this, "This tile cannot open right now", Toast.LENGTH_SHORT).show();
         }
     }
 
