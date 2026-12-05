@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connecting APKForge</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8edf2;text-align:center;padding:40px 20px}a.b{display:inline-block;background:#65d6c4;color:#07151a;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;margin-top:18px}</style></head><body>
+<h2>Almost done</h2><p id="m">Returning to APKForge…</p><a class="b" id="open" href="#">Open APKForge</a>
+<p style="color:#8f9ba7;font-size:.85em;margin-top:30px">This page only passes a one-time code to the app on your phone. It stores nothing.</p>
+<script>
+var q = new URLSearchParams(location.search), code = q.get('code');
+if (!code) { document.getElementById('m').textContent = 'No code was received. Go back to APKForge and tap Connect again.'; document.getElementById('open').style.display = 'none'; }
+else {
+  var link = 'intent://openrouter?code=' + encodeURIComponent(code) + '#Intent;scheme=apkforge;package=com.apkforge.v6;end';
+  document.getElementById('open').href = link;
+  location.href = link;
+}
+</script></body></html>
