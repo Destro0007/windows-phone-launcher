@@ -227,12 +227,20 @@ public class AppsActivity extends Activity {
     }
 
     private void open(Entry e) {
-        startActivity(e.launch);
-        overridePendingTransition(R.anim.enter_zoom, R.anim.exit_fade);
+        try {
+            startActivity(e.launch);
+            overridePendingTransition(R.anim.enter_zoom, R.anim.exit_fade);
+        } catch (RuntimeException ex) {
+            android.widget.Toast.makeText(this, "This app cannot open right now", android.widget.Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void info(Entry e) {
-        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", e.pkg, null)));
+        try {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", e.pkg, null)));
+        } catch (RuntimeException ex) {
+            android.widget.Toast.makeText(this, "Cannot open app info", android.widget.Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void loadApps() {
