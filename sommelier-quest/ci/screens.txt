@@ -1,0 +1,11 @@
+02-certs|go('certs',[],'Certificates')|4
+03-wset3|go('cert',['wset3'],'WSET Level 3')|4
+04-wset3-study|go('cstudy',['wset3',0],'LO1: the vineyard')|4
+05-wset1-mock|go('cpaper',['wset1','mcq',1],'Level 1 mock exam')|4
+06-mock-grid|document.querySelector('#gr')&&document.querySelector('#gr').click()|3
+07-cms2|stopT();guard=null;go('cert',['cms2'],'CMS Certified')|4
+08-deduce|go('cpaper',['cms2','taste',1],'Deductive tasting mock')|4
+09-service|stopT();guard=null;go('cpaper',['cms2','service',1],'Service practical mock')|4
+10-saq|stopT();guard=null;go('cpaper',['wset3','saq',1],'Short written answers')|4
+11-glass|stopT();guard=null;go('cpaper',['wset3','taste',1],'Tasting exam');setTimeout(()=>document.querySelector('#st').click(),300)|4
+12-scan|stopT();guard=null;nav('scan',[],'Scan a wine label')|4

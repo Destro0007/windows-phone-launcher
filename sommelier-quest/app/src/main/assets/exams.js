@@ -19,11 +19,11 @@ const cq=(cert,area)=>CQX.filter(x=>x.tags[cert.id]&&(!area||x.tags[cert.id]===a
 /* questions made from the appellation table */
 const AP=(window.APPS||[]).map(r=>({n:r[0],c:r[1],r:r[2],g:r[3].split('/'),s:r[4],t:r[5],x:r[6]||''}));
 const STYLE={red:'Red wine',white:'White wine',rose:'Rosé wine',spark:'Sparkling wine',sweet:'Sweet wine',fort:'Fortified wine'};
-function gen(kind,maxT,minT,n,ctry){const out=[],pool=AP.filter(a=>a.t<=maxT&&a.t>=(minT||1)&&(!ctry||[].concat(ctry).some(x=>a.c===x||a.r===x)));if(!pool.length)return out;
+function gen(kind,maxT,minT,n,ctry){const out=[],pool=AP.filter(a=>a.t<=maxT&&a.t>=(minT||1)&&(!ctry||[].concat(ctry).some(x=>a.c===x||a.r===x))),DP=AP.filter(a=>a.t<=Math.max(2,maxT));if(!pool.length)return out;
  const pickW=(arr,ans,k=3)=>shuf([...new Set(arr.filter(x=>x&&x!==ans))]).slice(0,k);
  for(const a of shuf(pool)){if(out.length>=n)break;
-  if(kind==='grape'){if(a.x.includes('g'))continue;const same=AP.filter(b=>b.s===a.s&&!a.g.includes(b.g[0])).map(b=>b.g[0]),w=pickW(same,a.g[0]);if(w.length<3)continue;out.push({q:`What is the main grape of ${a.n}?`,a:a.g[0],w,why:`${a.n} (${a.r}, ${a.c}) is mainly ${a.g.join(' with ')}.`,t:'Grapes and places',area:'gen'})}
-  else if(kind==='country'){const w=pickW(AP.map(b=>b.c),a.c);if(w.length<3)continue;out.push({q:`${a.n} is a wine region of which country?`,a:a.c,w,why:`${a.n} is in ${a.r}, ${a.c}.`,t:'Grapes and places',area:'gen'})}
+  if(kind==='grape'){if(a.x.includes('g'))continue;const same=DP.filter(b=>b.s===a.s&&!a.g.includes(b.g[0])).map(b=>b.g[0]),w=pickW(same,a.g[0]);if(w.length<3)continue;out.push({q:`What is the main grape of ${a.n}?`,a:a.g[0],w,why:`${a.n} (${a.r}, ${a.c}) is mainly ${a.g.join(' with ')}.`,t:'Grapes and places',area:'gen'})}
+  else if(kind==='country'){const w=pickW(DP.map(b=>b.c),a.c);if(w.length<3)continue;out.push({q:`${a.n} is a wine region of which country?`,a:a.c,w,why:`${a.n} is in ${a.r}, ${a.c}.`,t:'Grapes and places',area:'gen'})}
   else if(kind==='region'){if(a.x.includes('r')||a.r===a.n||a.r===a.c)continue;const w=pickW(AP.filter(b=>b.c===a.c).map(b=>b.r),a.r);if(w.length<3)continue;out.push({q:`In which part of ${a.c} is ${a.n}?`,a:a.r,w,why:`${a.n} is in ${a.r}.`,t:'Grapes and places',area:'gen'})}
   else if(kind==='style'){if(a.x.includes('s'))continue;const w=pickW(Object.values(STYLE),STYLE[a.s]);out.push({q:`${a.n} is best known for which style?`,a:STYLE[a.s],w,why:`${a.n}: mainly ${STYLE[a.s].toLowerCase()} from ${a.g.join(', ')}.`,t:'Grapes and places',area:'gen'})}}
  return out}
@@ -98,10 +98,10 @@ function runOral(cert,paper){const src=paper.src==='bank'?BANK.filter(b=>(paper.
 /* ---------- tasting ---------- */
 const GRID=window.TGRID||{};
 const T=window.TASTE||[];
-function lv(scale,v){return GRID[scale]?GRID[scale].indexOf(v):-1}
+const optsOf=(l,col)=>typeof l.opts==='string'?GRID[l.opts]:Array.isArray(l.opts)?l.opts:(l.opts[col]||l.opts.all);
 function gridForm(col,vals,ref){const L=(GRID.lines||[]).filter(l=>!l.only||l.only.includes(col));
- return L.map(l=>{const opts=typeof l.opts==='string'?GRID[l.opts]:l.opts[col]||l.opts.all;const v=vals[l.k];return `<div class="gline"><span>${esc(l.name)}</span><div class="chips" data-k="${l.k}">${opts.map(o=>`<button class="chip ${v===o?'on':''} ${ref&&ref[l.k]===o?'good':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`}).join('')}
-function scoreGrid(col,vals,ref){let got=0,max=0;for(const l of (GRID.lines||[]).filter(l=>!l.only||l.only.includes(col))){if(ref[l.k]==null)continue;max+=1;const opts=typeof l.opts==='string'?GRID[l.opts]:l.opts[col]||l.opts.all;const a=opts.indexOf(vals[l.k]),b=opts.indexOf(ref[l.k]);if(a<0)continue;if(a===b)got+=1;else if(l.scale&&Math.abs(a-b)===1)got+=.5}return[got,max]}
+ return L.map(l=>{const opts=optsOf(l,col);const v=vals[l.k];return `<div class="gline"><span>${esc(l.name)}</span><div class="chips" data-k="${l.k}">${opts.map(o=>`<button class="chip ${v===o?'on':''} ${ref&&ref[l.k]===o?'good':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`}).join('')}
+function scoreGrid(col,vals,ref){let got=0,max=0;for(const l of (GRID.lines||[]).filter(l=>!l.only||l.only.includes(col))){if(ref[l.k]==null)continue;max+=1;const opts=optsOf(l,col);const a=opts.indexOf(vals[l.k]),b=opts.indexOf(ref[l.k]);if(a<0)continue;if(a===b)got+=1;else if(l.scale&&Math.abs(a-b)===1)got+=.5}return[got,max]}
 /* real wines in your glass: fill the grid under exam time, then say what the wines were */
 function runGlass(cert,paper){const n=paper.wines,ws=Array.from({length:n},(_,j)=>({col:(paper.cols||[])[j]||'white',v:{},notes:'',ref:''}));let i=0,done=false;guard=true;
  view.innerHTML=`<section class="hero"><h2>${esc(paper.name)}</h2><p class="mut">Pour ${n} wine${n>1?'s':''} for yourself, or ask a friend to pour them blind. You have ${paper.min} minutes. Fill the grid for each glass. At the end you say what each wine was, and the app checks your grid against a typical example of that wine.</p></section>${(paper.cols||[]).length?`<p class="mut">The exam pours: ${paper.cols.map(c=>c).join(', ')}.</p>`:''}<button class="btn" id="st">Start the clock</button>`;
