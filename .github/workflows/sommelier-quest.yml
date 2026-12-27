@@ -1,0 +1,92 @@
+name: Sommelier Quest
+
+on:
+  push:
+    branches: [sommelier-quest, main]
+    paths: ['sommelier-quest/**', '.github/workflows/sommelier-quest.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sq-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Check the course and exam content
+        run: node sommelier-quest/ci/check.js 2>&1 | tee check.log
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.9 }
+      - name: Build
+        run: gradle -p sommelier-quest assembleDebug assembleRelease --stacktrace --warning-mode none 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sq-build
+          path: |
+            sommelier-quest/app/build/outputs/apk/**/*.apk
+            build.log
+            check.log
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sq-build, path: out }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Fetch real wine label photos
+        run: python3 sommelier-quest/ci/labels.py labels || true
+      - name: Test on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -gpu swiftshader_indirect
+          script: bash sommelier-quest/ci/emulator.sh out/sommelier-quest/app/build/outputs/apk/debug/app-debug.apk results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sq-results, path: results }
+
+  publish:
+    needs: [build, emulator]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: sq-build, path: out }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: sq-results, path: results }
+      - name: Save the build on the sommelier-quest-builds branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir pub && cd pub
+          git init -q -b sommelier-quest-builds
+          git config user.name "sq-ci"; git config user.email "sq-ci@users.noreply.github.com"
+          cp ../out/sommelier-quest/app/build/outputs/apk/debug/app-debug.apk SommelierQuest-debug.apk
+          cp ../out/sommelier-quest/app/build/outputs/apk/release/*.apk SommelierQuest-release-unsigned.apk
+          cp ../out/*.log . 2>/dev/null || true
+          cp -r ../results . 2>/dev/null || true
+          echo "${GITHUB_SHA}" > SOURCE_COMMIT
+          echo "emulator: ${{ needs.emulator.result }}" > STATUS
+          git add -A && git commit -qm "Build of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" sommelier-quest-builds
