@@ -13,7 +13,8 @@ for q in ["wine label bottle", "Bordeaux wine label", "Rioja wine bottle label",
     try:
         pages = json.loads(get(api)).get("query", {}).get("pages", {})
     except Exception as e:
-        print("search failed", q, e); continue
+        print("search failed", q, repr(e)); continue
+    print(q, "->", len(pages), "results")
     for p in sorted(pages.values(), key=lambda p: p.get("index", 0)):
         ii = (p.get("imageinfo") or [{}])[0]
         if ii.get("mime") != "image/jpeg" or p["title"] in seen: continue

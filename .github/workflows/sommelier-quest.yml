@@ -51,7 +51,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Fetch real wine label photos
-        run: python3 sommelier-quest/ci/labels.py labels || true
+        run: python3 sommelier-quest/ci/labels.py labels 2>&1 | tee labels-fetch.log || true
       - name: Test on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -63,7 +63,7 @@ jobs:
           script: bash sommelier-quest/ci/emulator.sh out/sommelier-quest/app/build/outputs/apk/debug/app-debug.apk results 2>&1 | tee emulator.log
       - name: Keep the emulator log
         if: always()
-        run: mkdir -p results && cp emulator.log results/ 2>/dev/null; ls labels > results/labels-list.txt 2>&1 || true
+        run: mkdir -p results && cp emulator.log labels-fetch.log results/ 2>/dev/null; ls labels > results/labels-list.txt 2>&1; find results -name '*[*?]*' -delete; true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: sq-results, path: results }

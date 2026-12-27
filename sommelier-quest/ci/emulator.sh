@@ -1,5 +1,6 @@
 #!/bin/bash
 # Automated emulator test for Sommelier Quest: screens, the in-app camera and real label photos.
+shopt -s nullglob
 APK="$1"; OUT="$2"; PKG=com.destrohub.sommelierquest
 mkdir -p "$OUT"
 adb install -r -g "$APK" > "$OUT/install.txt" 2>&1 || { cat "$OUT/install.txt"; exit 1; }
