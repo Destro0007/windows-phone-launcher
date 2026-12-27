@@ -6,8 +6,8 @@ mkdir -p "$OUT"
 adb install -r -g "$APK" > "$OUT/install.txt" 2>&1 || { cat "$OUT/install.txt"; exit 1; }
 adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
 adb logcat -c
-shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
-run() { adb shell am start -n $PKG/.MainActivity --es jsb64 "$(printf '%s' "$1" | base64 -w0)" > /dev/null; }
+shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png" < /dev/null; }
+run() { adb shell am start -n $PKG/.MainActivity --es jsb64 "$(printf '%s' "$1" | base64 -w0)" > /dev/null < /dev/null; }
 adb shell am start -n $PKG/.MainActivity > /dev/null
 sleep 15
 shot 00-start 1
@@ -36,9 +36,9 @@ fi
 if [ -f labels/labels.json ]; then
   for f in labels/label*.jpg; do
     n=$(basename "$f" .jpg)
-    adb push "$f" /data/local/tmp/$n.jpg > /dev/null
-    adb shell "cat /data/local/tmp/$n.jpg | run-as $PKG sh -c 'cat > files/$n.jpg'"
-    adb shell am start -n $PKG/.MainActivity --es testScan "$n.jpg" > /dev/null
+    adb push "$f" /data/local/tmp/$n.jpg > /dev/null < /dev/null
+    adb shell "cat /data/local/tmp/$n.jpg | run-as $PKG sh -c 'cat > files/$n.jpg'" < /dev/null
+    adb shell am start -n $PKG/.MainActivity --es testScan "$n.jpg" > /dev/null < /dev/null
     shot "60-$n" 25
   done
   cp labels/labels.json "$OUT/"
