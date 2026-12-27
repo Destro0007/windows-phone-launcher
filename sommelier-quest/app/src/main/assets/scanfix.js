@@ -159,6 +159,13 @@ Changyu,Great Wall,Silver Heights,Ao Yun|China|Ningxia|Chinese producer.`;
 const pHave=new Set(WINE.producers.flatMap(p=>p.names.map(n=>WINE.norm(n).trim())));
 for(const l of P2.split('\n')){const p=l.split('|'),names=p[0].split(',').filter(n=>!pHave.has(WINE.norm(n).trim()));if(names.length)WINE.producers.push({names,country:p[1],region:p[2],note:p[3]})}
 
+/* OCR often splits or joins words ("M.CHAPOUTIER", "CHÂTEAUN EUF - DU- PAPE"), so also look for
+   names with spaces and punctuation removed, then read the label again with the names found. */
+const RL=readLabel,sq=s=>WINE.norm(s).replace(/[^a-z0-9]/g,'');
+function squashHit(list,text,min){let best=null;for(const it of list)for(const n of it.names){const k=sq(n);if(k.length>=min&&text.includes(k)&&(!best||k.length>best.k.length))best={n,k}}return best&&best.n}
+window.readLabel=readLabel=function(lines){const pre=(lines||[]).map(l=>({...(typeof l==='object'?l:{}),t:String(l.t??l).replace(/([A-Za-z])\.(?=[A-Za-z]{3})/g,'$1 ')}));let R=RL(pre);const raw=R.raw,S2=sq(raw),add=[];
+ const gs=R.guessed||[];if(!R.region||gs.includes('region')){const n=squashHit(WINE.regions,S2,8);if(n)add.push(n)}if(!R.producer){const n=squashHit(WINE.producers,S2,6);if(n)add.push(n)}if(!R.grapes.length||gs.includes('grape')){const n=squashHit(WINE.grapes,S2,6);if(n)add.push(n)}
+ if(add.length){R=RL([...pre,...add.map(t=>({t,h:0}))]);R.raw=raw}return R};
 /* ---------- free online look-up ---------- */
 const STOPW=new Set('wine wines vin vino red white rose rosé the and de du la le les des di del della of estate estates domaine chateau château bodega bodegas cantina tenuta quinta weingut winery vineyard vineyards cellars reserve reserva riserva gran grand cru premier classe classé appellation controlee contrôlée protegee denominazione origine controllata garantita docg doc aoc aop igp product produce produced bottled mis en bouteille au par imported by ml cl alc vol contains sulfites sulphites year years old vintage brut sec dry sweet'.split(' '));
 const words=s=>WINE.norm(s).split(' ').filter(w=>w.length>2&&!STOPW.has(w)&&!/^\d+$/.test(w));
