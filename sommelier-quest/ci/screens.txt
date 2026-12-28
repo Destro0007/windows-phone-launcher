@@ -14,7 +14,9 @@
 15-cocktails|stopT();guard=null;nav('wcocks',[],'Classic cocktails')|3
 16-cocktail|go('wcock',['negroni'],'Negroni')|3
 17-practice|go('wpractice',['daiquiri'],'Practise: Daiquiri')|3
+17b-practice-pour|document.querySelectorAll('.bopts .opt')[0].click();setTimeout(()=>document.querySelectorAll('.bopts .opt')[0].click(),300)|3
 18-legend|stopT();guard=null;nav('play',[]);go('game',['legend',1],'Bar Legend')|4
 19-legend-guest|document.querySelector('#sh')&&document.querySelector('#sh').click();setTimeout(()=>document.querySelector('#ok')&&document.querySelector('#ok').click(),300)|4
 20-craft|stopT();guard=null;nav('play',[]);go('game',['craft',1],'Craft House')|4
 21-craft-red|document.querySelector('[data-p=red]')&&document.querySelector('[data-p=red]').click()|3
+22-craft-step|document.querySelectorAll('.opt[data-j]')[0].click();setTimeout(()=>document.querySelector('#nx').click(),400)|3
