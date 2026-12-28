@@ -161,3 +161,4 @@ table.spec{width:100%;border-collapse:collapse;margin:4px 0 10px}table.spec td{p
 .gc:disabled{opacity:.5}
 #gbox.bxs{display:block;overflow-y:auto;padding:14px 16px 28px;user-select:auto;-webkit-user-select:auto}.bxs .gbig{width:96px;height:96px;font-size:50px;--c:#c8553d;--cd:#7d2f22}.rcard .gbig{width:64px;height:64px;font-size:34px;margin:0;border-radius:20px}
 .bxs .opt{width:100%}.bxs .gc .gi{width:52px;height:52px;font-size:28px}
+.blg .gbig{display:grid;margin:0 auto 8px}
