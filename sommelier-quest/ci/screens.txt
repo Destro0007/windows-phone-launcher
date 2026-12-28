@@ -9,3 +9,12 @@
 10-saq|stopT();guard=null;go('cpaper',['wset3','saq',1],'Short written answers')|4
 11-glass|stopT();guard=null;go('cpaper',['wset3','taste',1],'Tasting exam');setTimeout(()=>document.querySelector('#st').click(),300)|4
 12-scan|stopT();guard=null;nav('scan',[],'Scan a wine label')|4
+13-world|stopT();guard=null;nav('wlib',[],'World drinks')|4
+14-world-sec|go('wsec',['beer'],'Beer styles of the world')|3
+15-cocktails|stopT();guard=null;nav('wcocks',[],'Classic cocktails')|3
+16-cocktail|go('wcock',['negroni'],'Negroni')|3
+17-practice|go('wpractice',['daiquiri'],'Practise: Daiquiri')|3
+18-legend|stopT();guard=null;nav('play',[]);go('game',['legend',1],'Bar Legend')|4
+19-legend-guest|document.querySelector('#sh')&&document.querySelector('#sh').click();setTimeout(()=>document.querySelector('#ok')&&document.querySelector('#ok').click(),300)|4
+20-craft|stopT();guard=null;nav('play',[]);go('game',['craft',1],'Craft House')|4
+21-craft-red|document.querySelector('[data-p=red]')&&document.querySelector('[data-p=red]').click()|3
