@@ -1,0 +1,61 @@
+library 295 cocktails 152
+course levels 12 bank 161 extra 1497
+  wset1 mcq grow: needs 6, about 41 (own 11)
+  wset1 mcq styles: needs 18, about 236 (own 18)
+  wset1 mcq serve: needs 6, about 29 (own 9)
+  wset2 mcq factors: needs 8, about 74 (own 22)
+  wset2 mcq white: needs 13, about 202 (own 14)
+  wset2 mcq red: needs 15, about 291 (own 19)
+  wset2 mcq spark: needs 4, about 52 (own 7)
+  wset2 mcq fort: needs 4, about 32 (own 10)
+  wset2 mcq serve: needs 6, about 128 (own 14)
+  cms1 mcq france: needs 18, about 186 (own 11)
+  cms1 mcq europe: needs 14, about 196 (own 14)
+  cms1 mcq newworld: needs 12, about 129 (own 2)
+  cms1 mcq craft: needs 9, about 71 (own 5)
+  cms1 mcq bev: needs 9, about 194 (own 12)
+  cms1 mcq serve: needs 8, about 80 (own 6)
+  wset3 theory lo1: needs 8, about 83 (own 25)
+  wset3 theory lo2: needs 28, about 513 (own 33)
+  wset3 theory lo3: needs 5, about 57 (own 12)
+  wset3 theory lo4: needs 5, about 38 (own 16)
+  wset3 theory lo5: needs 4, about 119 (own 5)
+  wset3 theory written from wset3: 8
+  wset3 mcq lo1: needs 8, about 83 (own 25)
+  wset3 mcq lo2: needs 28, about 513 (own 33)
+  wset3 mcq lo3: needs 5, about 57 (own 12)
+  wset3 mcq lo4: needs 5, about 38 (own 16)
+  wset3 mcq lo5: needs 4, about 119 (own 5)
+  wset3 saq written from wset3: 8
+  cms2 theory world: needs 22, about 501 (own 17)
+  cms2 theory craft: needs 6, about 65 (own 7)
+  cms2 theory bev: needs 7, about 235 (own 17)
+  cms2 theory biz: needs 6, about 39 (own 1)
+  cms2 theory serve: needs 4, about 80 (own 6)
+  csw mcq craft: needs 18, about 73 (own 5)
+  csw mcq france: needs 26, about 262 (own 27)
+  csw mcq europe: needs 24, about 283 (own 21)
+  csw mcq newworld: needs 20, about 174 (own 15)
+  csw mcq other: needs 12, about 112 (own 5)
+  fws mcq north: needs 22, about 137 (own 6)
+  fws mcq burg: needs 20, about 112 (own 7)
+  fws mcq bord: needs 20, about 216 (own 5)
+  fws mcq south: needs 24, about 142 (own 6)
+  fws mcq east: needs 14, about 56 (own 6)
+  cms3 theory world: needs 30, about 688 (own 49)
+  cms3 theory law: needs 12, about 95 (own 10)
+  cms3 theory craft: needs 7, about 64 (own 6)
+  cms3 theory bev: needs 6, about 225 (own 7)
+  cms3 theory biz: needs 5, about 38 (own 4)
+  cms3 written written from cms3: 12
+  wset4 d1 written from d1: 5
+  wset4 d2 written from d2: 4
+  wset4 d3a written from d3: 8
+  wset4 d3b written from d3: 8
+  wset4 d4 written from d4: 5
+  wset4 d5 written from d5: 5
+  mw viti written from mwviti: 4
+  mw vini written from mwvini: 4
+  mw biz written from mwbiz: 4
+certs 11 own questions 250 written 59 wines 42 stations 13 oral 40 places 291
+all checks passed

@@ -1,0 +1,30 @@
+--------- beginning of main
+12-30 21:21:41.476  2138  2138 I SQjs    : ERROR Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216. @https://appassets.androidplatform.net/assets/app.js:30
+12-30 21:22:17.553  2138  4653 I Scan    : 0 lines from 1392x1856 in 2319 ms
+12-30 21:22:19.457  2138  4653 I Scan    : 0 lines from 1856x1392 in 1866 ms
+12-30 21:22:21.295  2138  4653 I Scan    : 0 lines from 1856x1392 in 1806 ms
+12-30 21:22:23.130  2138  4653 I Scan    : 0 lines from 1392x1856 in 1823 ms
+12-30 21:22:23.146  2138  2138 I SQjs    : LOG SCANRESULT {"found":false,"text":""} @https://appassets.androidplatform.net/assets/scanfix.js:201
+12-30 21:22:33.899  2138  4653 I Scan    : 9 lines from 519x720 in 2115 ms
+12-30 21:22:34.788  2138  2138 I SQjs    : LOG SCANRESULT {"found":false,"text":"„APAPA?\nTPELT\naJose t'AMenie\nSPHBAH%\nPO3AI0PE\nAU.NA.-.4.\nko U202U4hEt9nrou9u8 stUS\nUPUPUS\n3ErbUE."} @https://appassets.androidplatform.net/assets/scanfix.js:201
+12-30 21:22:59.855  2138  4653 I Scan    : 9 lines from 724x465 in 2359 ms
+12-30 21:23:02.306  2138  2138 I SQjs    : LOG SCANRESULT {"found":false,"text":"7.U.h. 7.\nhuL2n2u4GhEt9nrzUAKE\nSrEUS\n,ryrrLS“\n3PHBAHb.\nYCKAT\nCCEA.-HK3.\nBHHOr FAAHD -BHHOZE NG YECKHY\nTRECT, FAPAPATe"} @https://appassets.androidplatform.net/assets/scanfix.js:201
+12-30 21:23:26.233  2138  4653 I Scan    : 10 lines from 1237x2000 in 2988 ms
+12-30 21:23:28.538  2138  2138 I SQjs    : LOG SCANRESULT {"found":true,"name":"Chapoutier · Châteauneuf-du-Pape","producer":"Chapoutier","region":"Châteauneuf-du-Pape","country":"France","grapes":["Grenache"],"type":"red","src":["Wikipedia","Open Food Facts"]} @https://appassets.androidplatform.net/assets/scanfix.js:203
+12-30 21:23:50.761  2138  4653 I Scan    : 0 lines from 1920x1603 in 2248 ms
+12-30 21:23:52.779  2138  4653 I Scan    : 0 lines from 1603x1920 in 1975 ms
+12-30 21:23:54.930  2138  4653 I Scan    : 0 lines from 1603x1920 in 2109 ms
+12-30 21:23:57.113  2138  4653 I Scan    : 0 lines from 1920x1603 in 2171 ms
+12-30 21:23:57.155  2138  2138 I SQjs    : LOG SCANRESULT {"found":false,"text":""} @https://appassets.androidplatform.net/assets/scanfix.js:201
+12-30 21:24:16.685  2138  4653 I Scan    : 2 lines from 1500x2000 in 2369 ms
+12-30 21:24:17.147  2138  2138 I SQjs    : LOG SCANRESULT {"found":true,"name":"Der Riesling","producer":null,"region":null,"country":null,"grapes":["Riesling"],"type":"white","src":["Wikipedia"]} @https://appassets.androidplatform.net/assets/scanfix.js:203
+12-30 21:24:41.918  2138  4653 I Scan    : 4 lines from 1920x1440 in 2122 ms
+12-30 21:24:44.285  2138  2138 I SQjs    : LOG SCANRESULT {"found":false,"text":"jing Monste\nSpaghelti\nNO\nROSSO 2016"} @https://appassets.androidplatform.net/assets/scanfix.js:201
+12-30 21:25:07.930  2138  4653 I Scan    : 8 lines from 1333x2000 in 2247 ms
+12-30 21:25:10.467  2138  2138 I SQjs    : LOG SCANRESULT {"found":true,"name":"VLGADAR · Rías Baixas","producer":"Xovial","region":"Rías Baixas","country":"Spain","grapes":["Albariño"],"type":"white","src":["Wikipedia","Open Food Facts"]} @https://appassets.androidplatform.net/assets/scanfix.js:203
+12-30 21:25:40.172  2138  4653 I Scan    : 88 lines from 1920x1440 in 9237 ms
+12-30 21:25:43.187  2138  2138 I SQjs    : LOG SCANRESULT {"found":true,"name":"EDNA VALLEY · Cabernet Sauvignon Merlot","producer":null,"region":"Valle Central","country":"Chile","grapes":["Cabernet Sauvignon","Merlot"],"type":"red","src":["Wikipedia"]} @https://appassets.androidplatform.net/assets/scanfix.js:203
+12-30 21:26:07.519  2138  4653 I Scan    : 82 lines from 1920x1440 in 11212 ms
+12-30 21:26:12.507  2138  2138 I SQjs    : LOG SCANRESULT {"found":true,"name":"Santa Rita · Cabernet Sauvignon Merlot Malbec","producer":"Santa Rita","region":"Colchagua Valley","country":"Chile","grapes":["Cabernet Sauvignon","Merlot","Malbec"],"type":"sparkling","src":["Wikipedia"]} @https://appassets.androidplatform.net/assets/scanfix.js:203
+12-30 21:26:28.294  2138  4653 I Scan    : 57 lines from 1920x1440 in 6610 ms
+12-30 21:26:28.638  2138  2138 I SQjs    : LOG SCANRESULT {"found":true,"name":"Undurraga · Cabernet Sauvignon Carmenère","producer":"Undurraga","region":"Colchagua Valley","country":"Chile","grapes":["Cabernet Sauvignon","Carmenère"],"type":"red","src":["Wikipedia"]} @https://appassets.androidplatform.net/assets/scanfix.js:203
