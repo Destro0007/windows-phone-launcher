@@ -1,0 +1,51 @@
+rules_version = '2';
+// Sommelier Quest database rules. Paste all of this into
+// Firebase console > Firestore Database > Rules, then press Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    // The main admin is the email below. Only the main admin can add or remove other admins,
+    // which the app saves in the "admins" list. Change the email here to change the main admin.
+    function myEmail() { return request.auth.token.email.lower(); }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    function owner() { return verified() && myEmail() in ['ADMIN_EMAIL']; }
+    function admin() {
+      return owner() || (verified() && exists(/databases/$(database)/documents/admins/$(myEmail())));
+    }
+
+    // The app reads these to learn whether the signed-in account is an admin or the main admin.
+    match /admin/check { allow read: if admin(); }
+    match /admin/owner { allow read: if owner(); }
+
+    // Extra admins, one per Google email (in lower case).
+    match /admins/{email} {
+      allow read: if owner() || (admin() && email == myEmail());
+      allow create, update: if owner() && email == email.lower() && email.matches('^[^@/ ]+@[^@/ ]+[.][^@/ ]+$')
+        && request.resource.data.keys().hasOnly(['email', 'by', 'at']) && request.resource.data.email == email;
+      allow delete: if owner();
+    }
+
+    // Each learner's profile, progress backup and saved menus: only they can change them.
+    // The admin can read them to see and export learning progress.
+    match /users/{uid} { allow read, write: if me(uid); allow read: if admin(); }
+    match /saves/{uid} {
+      allow read, delete: if me(uid);
+      allow create, update: if me(uid) && request.resource.data.keys().hasOnly(['data']);
+      allow read: if admin();
+    }
+    match /menus/{uid} { allow read, write: if me(uid); allow read: if admin(); }
+
+    // Leaderboards: every signed-in learner can read, each writes only their own line.
+    match /board/{uid} { allow read: if signedIn(); allow write: if me(uid); }
+    match /weeks/{week}/players/{uid} { allow read: if signedIn(); allow write: if me(uid); }
+    match /companies/{co}/players/{uid} { allow read: if signedIn(); allow write: if me(uid); }
+
+    // New finds shared with everyone: add only, never change. The admin can remove one.
+    match /finds/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['k','t','src','ref','grape','region','country','at']);
+      allow delete: if admin();
+    }
+  }
+}

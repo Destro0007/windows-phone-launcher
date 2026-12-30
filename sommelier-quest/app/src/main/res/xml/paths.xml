@@ -3,4 +3,7 @@
     <cache-path
         name="shots"
         path="shots/"/>
+    <cache-path
+        name="exports"
+        path="exports/"/>
 </paths>

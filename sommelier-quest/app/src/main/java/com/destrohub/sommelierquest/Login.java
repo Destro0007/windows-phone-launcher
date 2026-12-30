@@ -110,14 +110,21 @@ public class Login {
 
     void fail(Throwable t) {
         Log.w("Login", "failed", t);
+        String raw = String.valueOf(t.getMessage()), low = raw.toLowerCase(java.util.Locale.ROOT);
+        String code = t.getClass().getSimpleName().replace("Exception", "");
+        java.util.regex.Matcher num = java.util.regex.Pattern.compile("\\[(\\d+)\\]").matcher(raw);
+        if (num.find()) code += " " + num.group(1);
         String m;
-        if (t instanceof GetCredentialCancellationException) m = "Login was cancelled.";
-        else if (t instanceof NoCredentialException) m = "No Google account was found. Add one in your phone settings first.";
+        boolean setup = low.contains("developer") || low.contains("[10]") || low.contains("28444") || low.contains("[16]")
+                || low.contains("not configured") || low.contains("unregistered") || low.contains("api_not_connected");
+        if (t instanceof GetCredentialCancellationException && !setup) { tell("t", "error", "m", "Login was cancelled."); return; }
+        if (setup) m = "Google sign-in is not switched on for this copy of the app yet.";
+        else if (t instanceof NoCredentialException) m = "Google did not offer an account. Add a Google account in your phone settings, or this copy of the app may not be registered with Google yet.";
         else if (t instanceof GetCredentialProviderConfigurationException) m = "Google Play services is missing or needs an update.";
         else if (t instanceof FirebaseNetworkException) m = "No internet connection.";
         else if (t instanceof FirebaseTooManyRequestsException) m = "Too many tries. Please wait a little.";
         else m = "Login did not work. Please try again.";
-        tell("t", "error", "m", m);
+        tell("t", "error", "m", m, "code", code);
     }
 
     void google() {

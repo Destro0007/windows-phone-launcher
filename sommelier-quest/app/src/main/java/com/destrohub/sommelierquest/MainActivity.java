@@ -61,7 +61,8 @@ import java.util.concurrent.TimeUnit;
 
 public class MainActivity extends Activity {
     static final String HOME = "https://appassets.androidplatform.net/assets/index.html";
-    static final int CAMERA = 11, GALLERY = 12, MENU_CAMERA = 13, MENU_FILE = 14, SCAN = 15, MENU_SCAN = 16;
+    static final int CAMERA = 11, GALLERY = 12, MENU_CAMERA = 13, MENU_FILE = 14, SCAN = 15, MENU_SCAN = 16, EXPORT = 17;
+    File pendingExport;
     static final int MAX_PAGES = 15;
 
     final ExecutorService io = Executors.newSingleThreadExecutor();
@@ -176,6 +177,10 @@ public class MainActivity extends Activity {
                 }
             });
         }
+        /** Admin export: saves a file the page made, or shares it. */
+        @JavascriptInterface public void saveFile(String name, String mime, String b64, boolean share) {
+            runOnUiThread(() -> exportFile(name, mime, b64, share));
+        }
         @JavascriptInterface public void menuFile() {
             runOnUiThread(() -> {
                 try {
@@ -224,9 +229,51 @@ public class MainActivity extends Activity {
         }
     }
 
+    void exportFile(String name, String mime, String b64, boolean share) {
+        try {
+            String safe = name.replaceAll("[^A-Za-z0-9._-]", "_");
+            File dir = new File(getCacheDir(), "exports");
+            if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("no folder");
+            File[] old = dir.listFiles();
+            if (old != null) for (File f : old) if (!f.getName().equals(safe)) f.delete();
+            File f = new File(dir, safe);
+            try (FileOutputStream o = new FileOutputStream(f)) { o.write(Base64.decode(b64, Base64.DEFAULT)); }
+            if (share) {
+                Uri u = FileProvider.getUriForFile(this, getPackageName() + ".files", f);
+                Intent i = new Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, u)
+                        .putExtra(Intent.EXTRA_SUBJECT, safe).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                i.setClipData(ClipData.newRawUri(safe, u));
+                startActivity(Intent.createChooser(i, "Send the export"));
+            } else {
+                pendingExport = f;
+                startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType(mime).putExtra(Intent.EXTRA_TITLE, safe), EXPORT);
+            }
+        } catch (Exception e) {
+            Log.w("Export", "failed", e);
+            js("toast('The file could not be saved.')");
+        }
+    }
+
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == EXPORT) {
+            File f = pendingExport;
+            pendingExport = null;
+            if (res != RESULT_OK || data == null || data.getData() == null || f == null) return;
+            try (InputStream in = new FileInputStream(f); java.io.OutputStream o = getContentResolver().openOutputStream(data.getData())) {
+                if (o == null) throw new IOException("no stream");
+                byte[] b = new byte[8192];
+                int n;
+                while ((n = in.read(b)) > 0) o.write(b, 0, n);
+                js("toast('Saved')");
+            } catch (Exception e) {
+                Log.w("Export", "write failed", e);
+                js("toast('The file could not be saved.')");
+            }
+            return;
+        }
         if (req == SCAN || req == MENU_SCAN) {
             if (res == ScanActivity.RESULT_USE_SYSTEM) { openSystemCamera(req == SCAN ? CAMERA : MENU_CAMERA); return; }
             if (res != RESULT_OK || data == null) return;
