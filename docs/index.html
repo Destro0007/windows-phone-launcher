@@ -1,78 +1,258 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DestroHub - free Android apps and games</title>
-<meta name="description" content="DestroHub: free Android apps, launchers and games by an independent developer. Download the APK or install with Obtainium.">
-<meta property="og:title" content="DestroHub - free Android apps and games">
-<meta property="og:image" content="logo-512.png">
+<title>DestroHub - free games and apps by Gulzar</title>
+<meta name="description" content="Free Android and PC games and apps by Gulzar: Namma Streets, Operation Shadow Strike, Wildlands: Dragonfall, LAN Racers, The Block, Tap Arcade, Sommelier Quest, Metro Launcher and more. Direct downloads, no account needed.">
+<meta property="og:title" content="DestroHub - free games and apps by Gulzar">
+<meta property="og:description" content="Direct downloads for every DestroHub game and app, plus games you can play in the browser.">
+<meta property="og:image" content="https://destro0007.github.io/windows-phone-launcher/img/namma-streets.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:#111;color:#fff;line-height:1.5}
-header{padding:40px 20px;text-align:center;background:#0078d7}
-header img{width:96px;height:96px;border-radius:20px}
-h1{margin:8px 0;font-size:2.2rem;font-weight:300}
-main{max-width:760px;margin:0 auto;padding:24px 20px}
-.card{background:#1d1d1d;padding:20px;margin:14px 0;border-left:6px solid #0078d7}
-.card.soon{border-color:#555;color:#bbb}
-.btn{display:inline-block;margin:8px 8px 0 0;padding:12px 22px;background:#0078d7;color:#fff;text-decoration:none;font-weight:600}
-.btn.alt{background:#333}
-a{color:#4fc3f7}small,.muted{color:#aaa}
-code{background:#000;padding:2px 6px}
-</style></head><body>
-<header><img src="logo-512.png" alt="DestroHub logo"><h1>DestroHub</h1>
-<p>Free Android apps and games. No account needed, no tracking by us.</p></header>
-<main>
-<h2>Apps</h2>
-<div class="card"><h3>Metro Launcher</h3>
-<p>A fast tile launcher with six retro desktop and phone styles, instant app search and smooth animations. One small banner ad on the Apps screen only.</p>
-<a class="btn" href="https://github.com/Destro0007/windows-phone-launcher/releases/download/latest/MetroLauncher-debug.apk">Download APK</a>
-<a class="btn alt" href="https://github.com/Destro0007/windows-phone-launcher">Source code</a>
-<p class="muted">Emulator tested on Android 14 (6 Dec 2026): passed, and a crash found by the test was fixed.</p>
-<p class="muted">Downloads so far: <b id="dl">...</b> · Version: <b id="ver">...</b></p></div>
-<div class="card" style="border-color:#00bfa5"><h3>PadMapper</h3>
-<p>Play touch games with a gamepad or keyboard + mouse. Draggable layout editor and presets for popular games. No ads, no internet permission.</p>
-<a class="btn" style="background:#00bfa5;color:#000" href="padmapper.html">Get PadMapper</a></div>
-<div class="card" style="border-color:#7c4dff"><h3>APK Test Lab</h3>
-<p>Free tool for developers: test any Android APK in real emulators (several Android versions). Crash explained in plain words, security scan, screenshots and video. No installs, no cost.</p>
-<a class="btn" style="background:#7c4dff;color:#fff" href="https://github.com/Destro0007/apk-test-lab">Open APK Test Lab</a></div>
-<div class="card" style="border-color:#ff9100"><h3>APKForge</h3>
-<p>Build Android apps from your phone with AI. One-tap sign-in with OpenRouter, cloud builds and an emulator test before you install.</p>
-<a class="btn" style="background:#ff9100;color:#000" href="https://github.com/Destro0007/apkforge-v6/releases/download/latest/APKForge-v6-debug.apk">Download APK</a>
-<a class="btn alt" href="https://github.com/Destro0007/apkforge-v6">Source code</a>
-<p class="muted">Emulator tested on Android 14 (6 Dec 2026): passed.</p></div>
-<div class="card" style="border-color:#ec407a"><h3>Cartoon Studio 2.0</h3>
-<p>Type a story and your phone draws and plays the cartoon or anime. No AI, no internet, no key. Original characters, backgrounds, sound effects, music and captions. You can also drop a ZIP of your own pictures.</p>
-<a class="btn" style="background:#ec407a;color:#fff" href="https://github.com/Destro0007/cartoon-studio/releases/download/v2.0/Cartoon-Studio-V2.0.apk">Download APK (v2.0)</a>
-<a class="btn alt" href="https://github.com/Destro0007/cartoon-studio">Source code</a>
-<p class="muted">Emulator tested on Android 14 (6 Dec 2026): opens and runs without crashing.</p></div>
-<div class="card" style="border-color:#29b6f6"><h3>AI Anime Studio</h3>
-<p>Create anime-style scenes with AI.</p>
-<a class="btn" style="background:#29b6f6;color:#000" href="https://github.com/Destro0007/ai-anime-studio/releases/download/v5.96/AI-Anime-Studio-V5.96.apk">Download APK (v5.96)</a>
-<p class="muted">Emulator tested on Android 14 (6 Dec 2026): passed.</p></div>
-<div class="card" style="border-color:#e0b64a"><h3>Sommelier Quest</h3>
-<p>Learn wine, spirits, cocktails, tea and coffee, from beginner to master level. Classes, quizzes, games, a wine map, a label scanner, and lessons made from your own menu. No ads. Login is optional.</p>
-<a class="btn" style="background:#e0b64a;color:#000" href="sommelier-quest.html">Get Sommelier Quest</a>
-<a class="btn alt" href="sommelier-privacy.html">Privacy policy</a></div>
-<div class="card soon"><h3>More apps and games</h3><p>New free apps and games will be added here.</p></div>
+:root{color-scheme:dark;--bg:#050f14;--bg2:#0a1d24;--glass:rgba(14,40,50,.62);--ink:#ecfbff;--soft:#9fc3cc;--cy:#3ef0ff;--co:#ff5d73;--line:rgba(62,240,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Orbitron,"Exo 2",sans-serif;font-weight:800;line-height:1.08;margin:0}
+.band{position:relative;padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+nav{position:sticky;top:0;z-index:9;background:rgba(5,15,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:10px;padding:8px max(5vw,16px);flex-wrap:wrap;max-width:none}
+.logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border:2px solid var(--cy);transform:rotate(45deg);box-shadow:0 0 10px var(--cy)}
+.links{display:flex;gap:2px;overflow-x:auto}
+.links a{flex:none;text-decoration:none;font-weight:600;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:8px;color:var(--soft)}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--bg2);outline:1px solid var(--cy)}
+.hero{overflow:hidden;padding-top:clamp(36px,6vw,72px);background:radial-gradient(ellipse at 70% 30%,#0f3a46 0,var(--bg) 62%)}
+.grid3d{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(to top,#000 10%,transparent 85%);-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);animation:run 6s linear infinite}
+@keyframes run{to{background-position:0 60px,0 0}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{display:inline-flex;gap:8px;align-items:center;color:var(--cy);font-weight:700;margin-bottom:14px}
+.kicker b{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.hero h1{font-size:clamp(38px,6.4vw,76px)}
+.hero h1 span{display:block;font-size:.42em;color:var(--soft);font-weight:600;margin-top:12px;line-height:1.3}
+.hero p{font-size:clamp(17px,1.8vw,19px);color:var(--soft);max-width:40ch;margin:18px 0 26px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--cy);color:#03161b;box-shadow:0 0 22px rgba(62,240,255,.35)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--cy)}
+.btn:focus-visible,button:focus-visible{outline:2px solid var(--co);outline-offset:3px}
+.hud{position:relative;padding:10px;border:1px solid var(--line);border-radius:6px;background:rgba(5,15,20,.5)}
+.hud::before,.hud::after{content:"";position:absolute;width:28px;height:28px;border:3px solid var(--cy)}
+.hud::before{top:-3px;left:-3px;border-right:0;border-bottom:0}
+.hud::after{bottom:-3px;right:-3px;border-left:0;border-top:0}
+.hud img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:3px}
+.hud .lbl{position:absolute;left:20px;bottom:20px;background:rgba(5,15,20,.82);border:1px solid var(--line);padding:4px 10px;border-radius:6px;font-size:14px}
+.hud .lbl em{color:var(--cy);font-style:normal}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.stats div{background:var(--bg);padding:22px max(3vw,16px)}
+.stats b{display:block;font-family:Orbitron,sans-serif;font-size:clamp(30px,4.4vw,46px);color:var(--cy);line-height:1;text-shadow:0 0 18px rgba(62,240,255,.45)}
+.stats span{color:var(--soft)}
+h2{font-size:clamp(30px,4.8vw,52px)}
+.lead{color:var(--soft);max-width:62ch;margin:12px 0 32px;font-size:17px}
+.feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:clamp(40px,6vw,72px)}
+.feature.flip>.hud{order:2}
+.feature h3{font-size:clamp(26px,3.6vw,38px);margin-top:6px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid currentColor}
+.live{color:#5dffb0}.dev{color:var(--cy)}.test{color:#ffd25d}.idea{color:var(--co)}
+.feature p{color:var(--soft);margin:12px 0}
+.feature ul{margin:0;padding:0;list-style:none}
+.feature li{padding:6px 0 6px 22px;position:relative;border-bottom:1px solid rgba(62,240,255,.1)}
+.feature li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border:2px solid var(--cy);transform:rotate(45deg)}
+.plat{margin-top:14px;font-weight:700;color:var(--co)}
+.apps{background:linear-gradient(var(--bg2),var(--bg))}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chips button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--cy);color:#03161b;border-color:var(--cy)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card:hover{border-color:var(--cy);box-shadow:0 0 24px rgba(62,240,255,.15)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:rgba(62,240,255,.1);border:1px solid var(--line)}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--soft)}
+.get{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--cy);color:#03161b;font-weight:700;text-decoration:none;margin-top:6px}.get:focus-visible{outline:2px solid var(--co);outline-offset:3px}
+.card .kind{margin-top:auto;padding-top:8px;font-size:14px;color:var(--co);font-weight:700}
+.studio .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px);background:var(--glass)}
+.panel h3{font-size:clamp(22px,3vw,30px);margin:10px 0}
+.panel p{color:var(--soft)}
+.screen{display:grid;place-items:center;aspect-ratio:16/9;border-radius:10px;background:#030a0d;border:1px solid var(--line);margin-top:16px;text-decoration:none;position:relative;overflow:hidden}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(62,240,255,.05) 0 2px,transparent 2px 5px)}
+.play{width:84px;height:60px;border-radius:16px;background:#ff2d2d;display:grid;place-items:center;box-shadow:0 0 30px rgba(255,45,45,.5)}
+.screen small{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.note{font-size:14px;color:var(--soft)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dl a{display:inline-flex;flex-direction:column;justify-content:center;min-height:48px;padding:6px 16px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--cy);color:#03161b;line-height:1.2}
+.dl a small{font-weight:600;font-size:12px;opacity:.8}
+.dl a.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--cy)}
+.dl a:focus-visible{outline:2px solid var(--co);outline-offset:3px}
+.card .sz{font-size:13px;color:var(--soft);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.steps ol{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.steps code{background:#000;padding:2px 6px;border-radius:4px;color:var(--ink);word-break:break-all}
+footer a{color:var(--cy)}
+@media(max-width:820px){.hgrid,.feature,.studio .two{grid-template-columns:minmax(0,1fr)}.feature.flip>.hud{order:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grid3d{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top"><i></i>DestroHub</a>
+<div class="links"><a href="#games">Games</a><a href="#apps">Apps and tools</a><a href="#install">How to install</a><a href="#studio">YouTube</a><a href="#contact">Contact</a></div>
+</div></nav>
 
-<h2>Install with automatic updates (Obtainium)</h2>
-<ol><li>Install the free Obtainium app (search "Obtainium" on GitHub).</li>
-<li>Tap <b>Add app</b> and paste <code>https://github.com/Destro0007/windows-phone-launcher</code></li>
-<li>Obtainium installs it and tells you about updates.</li></ol>
+<header class="band hero" id="top">
+<div class="grid3d" aria-hidden="true"></div>
+<div class="wrap hgrid">
+<div>
+<div class="kicker"><b></b>Indie game and app studio</div>
+<h1>DestroHub<span>Games, apps and creator tools by Gulzar</span></h1>
+<p>Open worlds, shooters, dragons and smart Android tools. Every one is free, with a direct download and no account needed.</p>
+<div class="btns"><a class="btn" href="#games">Download the games</a><a class="btn alt" href="https://youtube.com/@gulzarahmed8008">Watch on YouTube</a></div>
+</div>
+<div class="hud"><img src="img/namma-streets.webp" alt="Namma Streets: a player on Dickenson Road at dusk, with shops, traffic and people walking"><span class="lbl"><em>Now building</em> Namma Streets</span></div>
+</div>
+</header>
 
-<h2>Install the APK by hand</h2>
-<ol><li>Download the APK on an Android 7.0+ phone.</li><li>Allow "Install unknown apps" for your browser when asked.</li><li>Press Home and choose Metro Launcher, then "Always".</li></ol>
+<section class="stats" aria-label="At a glance">
+<div><b id="s-g">6</b><span>games</span></div>
+<div><b id="s-a">14</b><span>apps and tools</span></div>
+<div><b id="s-d">12</b><span>free to download or play now</span></div>
+<div><b>110k+</b><span>real buildings in Namma Streets</span></div>
+<div><b>88</b><span>story missions in Shadow Strike</span></div>
+</section>
 
-<h2>Feedback</h2>
-<p><a href="https://github.com/Destro0007/windows-phone-launcher/issues">Report a problem or suggest a feature</a> · <a href="https://github.com/Destro0007/windows-phone-launcher/blob/main/PRIVACY.md">Privacy policy</a></p>
-<small>© 2026 DestroHub. Independent apps, not affiliated with or endorsed by any operating-system vendor or other company named in app descriptions.</small>
-</main>
+<section class="band" id="games"><div class="wrap">
+<h2>Games</h2>
+<p class="lead">Each game is built for Android phones first, and most run on a PC too. Tap a button to download, or play straight in your browser.</p>
+<div id="gamelist"></div>
+</div></section>
+
+<section class="band apps" id="apps"><div class="wrap">
+<h2>Apps and tools</h2>
+<p class="lead">Everything else DestroHub is building, from a wine school in your pocket to apps that build other apps. Apps with a button are free to download today.</p>
+<div class="chips" role="group" aria-label="Filter apps">
+<button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+<button type="button" id="f-app" data-f="app" aria-pressed="false">Android apps</button>
+<button type="button" id="f-cre" data-f="cre" aria-pressed="false">Creator tools</button>
+<button type="button" id="f-dev" data-f="dev" aria-pressed="false">App builders</button>
+</div>
+<div class="cards" id="applist"></div>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+<h2>How to install</h2>
+<p class="lead">The apps are not on Google Play yet, so Android asks once before it installs them.</p>
+<div class="steps">
+<div class="panel"><h3>Android (APK)</h3><ol><li>Tap a Download button on an Android 7 or newer phone.</li><li>Open the file when it has downloaded.</li><li>If asked, allow "Install unknown apps" for your browser or Files app, go back and tap Install.</li><li>Play Protect may not know the app. Choose "Install anyway" if you trust it.</li></ol></div>
+<div class="panel"><h3>Windows PC (ZIP)</h3><ol><li>Download the ZIP and unzip it anywhere.</li><li>Open the game's .exe file.</li><li>If Windows SmartScreen appears, choose More info, then Run anyway.</li></ol></div>
+<div class="panel"><h3>Automatic updates</h3><ol><li>Install the free Obtainium app (search "Obtainium" on GitHub).</li><li>Tap Add app and paste <code>https://github.com/Destro0007/windows-phone-launcher</code></li><li>Obtainium installs Metro Launcher and tells you about updates.</li></ol></div>
+</div>
+</div></section>
+
+<section class="band studio" id="studio"><div class="wrap">
+<h2>Studio</h2>
+<p class="lead">Videos, gameplay and original stories from DestroHub.</p>
+<div class="two">
+<div class="panel"><span class="tag live">Channel</span><h3>YouTube</h3><p>Gameplay from the games, behind-the-scenes builds and short videos made with DestroHub's own video tools.</p>
+<a class="screen" href="https://youtube.com/@gulzarahmed8008" aria-label="Open the YouTube channel"><span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><small>@gulzarahmed8008</small></a></div>
+<div class="panel"><span class="tag dev">Original series</span><h3>THE MARK</h3><p>A silent anime series in the making, drawn with Cartoon Studio. Episode 1, The Mark Appears, follows Aryan, Raghav, Dev and Kabir as a strange mark changes everything, under the eye of the Grandmaster.</p>
+<svg viewBox="0 0 320 180" width="100%" role="img" aria-label="A glowing mark symbol over a city skyline at night" style="margin-top:16px;border-radius:10px;border:1px solid var(--line);background:#030a0d"><defs><radialGradient id="g" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#ff5d73" stop-opacity=".55"/><stop offset="1" stop-color="#ff5d73" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="url(#g)"/><path d="M0 180V132h22v-18h18v30h16V104h24v40h14v-26h22v62zM150 180v-58h20V96h18v38h16v-22h26v68zM240 180v-46h18v-26h24v30h16v-14h22v56z" fill="#0a1d24"/><path d="M160 34l22 38h-44z" fill="none" stroke="#3ef0ff" stroke-width="3"/><circle cx="160" cy="58" r="6" fill="#3ef0ff"/></svg></div>
+</div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<div><h2>Say hello</h2><p class="lead" style="margin-bottom:0">Want to test a build, support a game or work together? Leave a comment on the <a href="https://youtube.com/@gulzarahmed8008">YouTube channel</a>, or <a href="https://github.com/Destro0007/windows-phone-launcher/issues">report a problem</a>.</p></div>
+<p class="note">&copy; 2027 DestroHub by Gulzar. Test builds are early versions, so expect bugs. <a href="https://github.com/Destro0007/windows-phone-launcher/blob/main/PRIVACY.md">Privacy policy</a> · <a href="sommelier-privacy.html">Sommelier Quest privacy</a><br>Independent apps and games, not affiliated with any company named on this page.</p>
+</div></footer>
+
 <script>
-fetch("https://api.github.com/repos/Destro0007/windows-phone-launcher/releases").then(r=>r.json()).then(rs=>{
- let n=0;rs.forEach(r=>r.assets.forEach(a=>{if(a.name.endsWith(".apk"))n+=a.download_count}));
- document.getElementById("dl").textContent=n;
- var l=rs.find(r=>r.tag_name==="latest");
- document.getElementById("ver").textContent=l?l.assets.filter(a=>a.name.endsWith(".apk"))[0]?"latest build":"-":"-";
-}).catch(()=>{document.getElementById("dl").textContent="-";document.getElementById("ver").textContent="-"});
+{
+const games=[
+{n:"Namma Streets",t:"Free test build",c:"test",img:"img/namma-aerial.webp",alt:"Aerial view of Namma Streets city blocks and a main road",
+d:"An open-world game set on a real map of Bengaluru. Ride, drive and take on story missions across the whole city.",
+f:["Over 110,000 real buildings, roads and real ground height","Bikes, cars and autos in busy traffic","Rain, storms, misty mornings and night streets","Story missions with scenes before and after"],p:"Android and Windows PC",
+l:[["Android APK","https://github.com/Destro0007/namma-streets-packs/releases/download/game/namma-streets.apk","613 MB"],["Android Lite APK","https://github.com/Destro0007/namma-streets-packs/releases/download/game/namma-streets-lite.apk","286 MB, for phones low on space"],["Windows PC","https://github.com/Destro0007/namma-streets-packs/releases/download/game/namma-streets-windows.zip","607 MB ZIP"]]},
+{n:"Operation Shadow Strike",t:"Free early version",c:"live",img:"img/shadow-strike.webp",alt:"Rooftops and streets of a town in Operation Shadow Strike",
+d:"A first-person military campaign for Android and the browser. Your decisions in early missions come back later.",
+f:["88 story missions across 10 operations","Team play for up to five on one Wi-Fi, and player versus player","Ten guns, a map editor and a practice ground with a tank, helicopter and boat","No account, no ads, nothing to pay"],p:"Android, Chrome on phone or PC, Windows PC",
+l:[["Android APK","https://destro0007.github.io/operation-shadow-strike/shadow-strike.apk","81 MB"],["Play in browser","https://destro0007.github.io/operation-shadow-strike/","Chrome or Edge, about 85 MB once",1],["Windows PC host","https://destro0007.github.io/operation-shadow-strike/shadow-strike-pc.zip","54 MB ZIP",1]]},
+{n:"Wildlands: Dragonfall",t:"Free to play",c:"live",img:"img/wildlands.webp",alt:"A rider on a red dragon flying over a forest and castle",
+d:"A fantasy adventure where you ride a dragon over forests and castles, fight raiders and finish quests.",
+f:["Fly, roll and breathe fire","Castles, dungeons, runes and a dragon boss","Play with 2 to 4 friends using a room code"],p:"Phone and PC browser, best in landscape",
+l:[["Play in browser","play/wildlands/","No download needed"],["Download to play offline","downloads/Wildlands-Dragonfall-2.0.zip","9.5 MB ZIP",1]]},
+{n:"LAN Racers",t:"Free download",c:"live",
+d:"A two-player racing game for office PCs. Connect two computers on the same network and race with no internet.",
+f:["5 tracks and 8 cars with drifting","Quick race, time trial and a 3-race championship","6-letter room codes to join a race"],p:"Chrome on Windows PCs. The host PC needs Node.js (free) for two-player races",
+l:[["Download for PC","downloads/LAN-Racers-1.0.0.zip","2.8 MB ZIP. Open scripts/START_HOST.bat"]]},
+{n:"The Block",t:"Early preview",c:"dev",
+d:"A living-world neighbourhood game being built one part at a time. This first preview lets you walk, run and jump around a test yard.",
+f:["Touch controls on Android, keyboard, mouse or controller on PC","Graphics settings for older laptops and phones"],p:"Android and Windows PC",
+l:[["Android APK","downloads/TheBlock-0.1.0.apk","27 MB"],["Windows PC","downloads/TheBlock-Windows-0.1.0.zip","36 MB ZIP",1]]},
+{n:"Tap Arcade",t:"Play now",c:"live",
+d:"Ten original one-tap games you play in the browser, with a new game each day, a daily challenge and streaks.",
+f:["Orbit Leap, Lane Flip Rush, Ring Lock, Rooftop Hop and six more","Works on phone and desktop, even offline"],p:"Any browser",
+l:[["Play Tap Arcade","https://destro0007.github.io/tap-arcade/","No download needed"]]}
+];
+const I={
+glass:'<path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v6M8 21h8"/>',
+tiles:'<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>',
+pad:'<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4M16 11h.01M18 13.5h.01"/>',
+film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/>',
+code:'<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>',
+hammer:'<path d="M14 4l6 6-3 3-6-6zM11 7l-8 8 3 3 8-8"/>',
+wand:'<path d="M4 20L16 8M14 4v2M20 10h-2M18 4l-1.5 1.5M12 2v1"/>',
+cube:'<path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/>',
+spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
+apk:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M9 8l3 3 3-3"/>'
+};
+const apps=[
+{n:"Sommelier Quest",f:"app",i:"glass",t:"Out now",c:"live",u:"downloads/SommelierQuest.apk",b:"Download APK",s:"Version 4.2 · 49 MB · more on the app page",m:"sommelier-quest.html",d:"Learn wine and drinks, from beginner to master sommelier, with a label scanner and a world wine map."},
+{n:"Metro Launcher",f:"app",i:"tiles",t:"Free download",c:"live",u:"https://github.com/Destro0007/windows-phone-launcher/releases/download/latest/MetroLauncher-debug.apk",b:"Download APK",s:"6 MB",d:"Gives your Android home screen the clean, tiled look of a Windows Phone."},
+{n:"PadMapper",f:"app",i:"pad",t:"Free download",c:"live",u:"downloads/PadMapper.apk",b:"Download APK",s:"1 MB · more on the app page",m:"padmapper.html",d:"Play touch-screen games with a gamepad, keyboard or mouse by mapping buttons to the screen."},
+{n:"Hall Planner 3D",f:"app",i:"cube",t:"In development",c:"dev",d:"Walk your phone around a room or event hall to make a 3D model, then place tables and chairs like a game."},
+{n:"Price Finder",f:"app",i:"globe",t:"In testing",c:"test",d:"Find the same product at the lowest price from a link, a photo or a search."},
+{n:"Browser Connector",f:"app",i:"globe",t:"In testing",c:"test",d:"An Android app that lets Claude drive a web browser for you, with payments blocked for safety."},
+{n:"Cartoon Studio",f:"cre",i:"film",t:"Test build",c:"test",u:"https://github.com/Destro0007/cartoon-studio/releases/download/v2.0/Cartoon-Studio-V2.0.apk",b:"Download APK",s:"Version 2.0 · 31 MB",d:"Turn a text prompt and your own art into cartoon and anime videos, right on your phone."},
+{n:"AI Anime Studio",f:"cre",i:"spark",t:"Test build",c:"test",u:"https://github.com/Destro0007/ai-anime-studio/releases/download/v5.96/AI-Anime-Studio-V5.96.apk",b:"Download APK",s:"Version 5.96 · 3 MB",d:"Create anime-style scenes with AI, right on your Android phone."},
+{n:"Video Factory",f:"cre",i:"video",t:"In testing",c:"test",d:"Makes short videos with a natural voice, captions and thumbnails, ready to post to YouTube."},
+{n:"AndroidForge AI",f:"dev",i:"code",t:"In development",c:"dev",d:"Build, test and back up your own Android apps from your phone, with AI helping along the way."},
+{n:"APKForge",f:"dev",i:"hammer",t:"Test build",c:"test",u:"https://github.com/Destro0007/apkforge-v6/releases/download/latest/APKForge-v6-debug.apk",b:"Download APK",s:"13 MB",d:"Describe an app and let AI build the Android APK for you, all from a phone."},
+{n:"APK Test Lab",f:"dev",i:"apk",t:"Free tool",c:"live",u:"https://github.com/Destro0007/apk-test-lab",b:"Open on GitHub",s:"For developers",d:"Test any Android APK in real emulators, with crashes explained in plain words, screenshots and a video."},
+{n:"Prompt to APK",f:"dev",i:"apk",t:"In development",c:"dev",d:"Paste AI-written code for a simple kids' game, let it check the code, and get one ready-to-install APK."},
+{n:"AI App Modder",f:"dev",i:"wand",t:"Idea",c:"idea",d:"A simple, free app that uses AI to change and improve other Android apps."}
+];
+const kinds={app:"Android app",cre:"Creator tool",dev:"App builder"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const race='<svg viewBox="0 0 320 180" width="100%" role="img" aria-label="Two race cars on a glowing track" style="aspect-ratio:16/9;display:block;background:#030a0d"><path d="M-10 150 C80 60 240 200 330 90" stroke="#0a1d24" stroke-width="56" fill="none"/><path d="M-10 150 C80 60 240 200 330 90" stroke="#3ef0ff" stroke-width="2" stroke-dasharray="12 12" fill="none"/><g transform="translate(110 102) rotate(-18)"><rect x="-26" y="-11" width="52" height="22" rx="8" fill="#ff5d73"/><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#050f14"/></g><g transform="translate(200 128) rotate(12)"><rect x="-26" y="-11" width="52" height="22" rx="8" fill="#3ef0ff"/><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#050f14"/></g></svg>';
+document.getElementById('gamelist').innerHTML=games.map((g,k)=>`
+<article class="feature${k%2?' flip':''}">
+<div class="hud">${g.img?`<img src="${g.img}" alt="${esc(g.alt)}" loading="lazy">`:race}</div>
+<div><span class="tag ${g.c}">${esc(g.t)}</span><h3>${esc(g.n)}</h3><p>${esc(g.d)}</p>
+<ul>${g.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="plat">${esc(g.p)}</div>
+<div class="dl">${(g.l||[]).map(x=>`<a class="${x[3]?'alt':''}" href="${esc(x[1])}">${esc(x[0])}<small>${esc(x[2])}</small></a>`).join('')}</div></div>
+</article>`).join('');
+const list=document.getElementById('applist');
+const draw=f=>{list.innerHTML=apps.filter(a=>f==='all'||a.f===f).map(a=>`
+<article class="card"><div class="top"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3ef0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[a.i]}</svg></span><span class="tag ${a.c}">${esc(a.t)}</span></div>
+<h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><div class="kind">${kinds[a.f]}</div>${a.u?`<a class="get" href="${esc(a.u)}">${esc(a.b)}</a><div class="sz">${a.m?`${esc(a.s.split(' · more')[0])} · <a href="${esc(a.m)}">app page</a>`:esc(a.s||'')}</div>`:'<div class="sz">Coming soon</div>'}</article>`).join('')};
+const btns=document.querySelectorAll('.chips button');
+const set=f=>{btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));draw(f);try{sessionStorage.setItem('dh-filter',f)}catch(e){}};
+btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.f)));
+let cur='all';
+try{const s=sessionStorage.getItem('dh-filter');if(s==='all'||kinds[s])cur=s}catch(e){}
+set(cur);
+document.getElementById('s-g').textContent=games.length;document.getElementById('s-a').textContent=apps.length;document.getElementById('s-d').textContent=games.length+apps.filter(a=>a.u).length;
+}
 </script>
-</body></html>
+</body>
+</html>
